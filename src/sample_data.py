@@ -1,0 +1,51 @@
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import config
+from split_data import split_data, IN_PATH
+
+OUT_DIR = Path(config.DATA_DIR) / "splits"
+NORMAL_TRAIN = 30_000
+NORMAL_VAL = 6_500
+NORMAL_TEST = 6_500
+NEW_SIZE = 150_000
+
+
+def cap_normal(d, n):
+    normal = d[d["attack_cat"] == "Normal"]
+    normal = normal.sample(n=min(n, len(normal)), random_state=config.SEED)
+    attacks = d[d["attack_cat"] != "Normal"]
+    out = pd.concat([normal, attacks])
+    return out.sample(frac=1, random_state=config.SEED).reset_index(drop=True)
+
+
+def sample_new(new, size):
+    frac = min(1.0, size / len(new))
+    s = new.groupby("attack_cat", group_keys=False).sample(
+        frac=frac, random_state=config.SEED)
+    return s.sort_values("stime").reset_index(drop=True)
+
+
+if __name__ == "__main__":
+    df = pd.read_parquet(IN_PATH)
+    train, val, test_old, new, held_out = split_data(df)
+
+    out = {
+        "train": cap_normal(train, NORMAL_TRAIN),
+        "val": cap_normal(val, NORMAL_VAL),
+        "test_old": cap_normal(test_old, NORMAL_TEST),
+        "new": sample_new(new, NEW_SIZE),
+        "held_out": held_out.reset_index(drop=True),
+    }
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for name, d in out.items():
+        d.to_parquet(OUT_DIR / f"{name}.parquet", index=False)
+        print(f"{name}: {len(d)} rows")
+
+    table = pd.DataFrame({n: d["attack_cat"].value_counts()
+                          for n, d in out.items()}).fillna(0).astype(int)
+    print(table)
