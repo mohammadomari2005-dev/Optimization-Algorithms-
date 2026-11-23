@@ -16,7 +16,6 @@ SPLIT_TIME = 1423000000
 
 def load_raw():
     feat = pd.read_csv(RAW_DIR / "NUSW-NB15_features.csv", encoding="latin-1")
-    cols = feat["Name"].str.strip().str.replace(" ", "", regex=False).tolist()
     names = feat["Name"].str.strip().str.replace(" ", "", regex=False).str.lower().tolist()
     parts = []
     for i in range(1, 5):
