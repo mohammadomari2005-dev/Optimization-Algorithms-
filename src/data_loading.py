@@ -17,10 +17,7 @@ SPLIT_TIME = 1423000000
 def load_raw():
     feat = pd.read_csv(RAW_DIR / "NUSW-NB15_features.csv", encoding="latin-1")
     cols = feat["Name"].str.strip().str.replace(" ", "", regex=False).tolist()
-    print(len(cols))
-    print(cols[43])   # should print ct_src_ltm
-    print(cols[-2:])  # should print ['attack_cat', 'Label']   
-    names = feat["Name"].str.strip().str.lower().tolist()
+    names = feat["Name"].str.strip().str.replace(" ", "", regex=False).str.lower().tolist()
     parts = []
     for i in range(1, 5):
         d = pd.read_csv(RAW_DIR / f"UNSW-NB15_{i}.csv", header=None,
@@ -43,7 +40,6 @@ def clean(df):
     before = len(df)
     df = df.drop_duplicates()
     print("duplicates removed:", before - len(df))
-    
     # أعمدة ما بتنفع كميزات
     df = df.drop(columns=["srcip", "dstip", "sport", "dsport"], errors="ignore")
     return df
