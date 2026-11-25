@@ -38,7 +38,7 @@ if __name__ == "__main__":
     feats = numeric_features(train)
 
     rows = [summarize("train (Jan, reference)", train, train, feats)]
-    rows.append(summarize("test_old (Jan)", pd.read_parquet(SPLITS / "test_old.parquet"), train, feats))
+    rows.append(summarize("test_old_full (Jan)", pd.read_parquet(SPLITS / "test_old_full.parquet"), train, feats))
     rows.append(summarize("new (Feb, all)", pd.read_parquet(SPLITS / "new.parquet"), train, feats))
 
     for f in sorted(SCEN.glob("*.parquet")):

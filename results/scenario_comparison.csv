@@ -1,6 +1,6 @@
 dataset,rows,attack_share,has_reconnaissance,mean_ks,max_ks,top_ks_feature,labels_changed
 "train (Jan, reference)",38777,0.2263,False,0.0,0.0,dur,
-test_old (Jan),8380,0.2243,False,0.0056,0.0126,sintpkt,
+test_old_full (Jan),153219,0.0123,False,0.0731,0.2134,sttl,
 "new (Feb, all)",150001,0.0824,True,0.0551,0.2053,ackdat,
 concept_drift_normalattack_15,50000,0.2006,False,0.0587,0.2065,ackdat,0.15
 concept_drift_normalattack_30,50000,0.3284,False,0.0587,0.2065,ackdat,0.3
