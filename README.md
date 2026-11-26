@@ -1,4 +1,8 @@
- #Data and Scenarios: Guide for the Team (Tasks 1 to 5)
+ # Optimization Project
+
+Data files are on the shared Drive, not on GitHub.
+
+## Data and Scenarios: Guide for the Team (Tasks 1 to 5)
 
 This file explains the part of the project covering **Tasks 1 to 5**: the data, the preprocessing, the old/new split, and the four shift scenarios. It tells you how to run everything on your laptop and which files each later task should use. Feature selection (Tasks 6 and 7) is done separately and is not part of this guide.
 
