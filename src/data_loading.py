@@ -16,7 +16,7 @@ SPLIT_TIME = 1423000000
 
 def load_raw():
     feat = pd.read_csv(RAW_DIR / "NUSW-NB15_features.csv", encoding="latin-1")
-    names = feat["Name"].str.strip().str.lower().tolist()
+    names = feat["Name"].str.strip().str.replace(" ", "", regex=False).str.lower().tolist()
     parts = []
     for i in range(1, 5):
         d = pd.read_csv(RAW_DIR / f"UNSW-NB15_{i}.csv", header=None,
@@ -33,7 +33,7 @@ def clean(df):
     # أعمدة رقمية فيها خانات فاضية نصية
     for c in ["ct_ftp_cmd", "ct_flw_http_mthd", "is_ftp_login"]:
         if c in df.columns:
-            df[c] = pd.to_numeric(df[c], errors="coerce")
+            df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
     # قيم لانهائية وتكرار
     df = df.replace([np.inf, -np.inf], np.nan)
     before = len(df)

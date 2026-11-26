@@ -1,3 +1,9 @@
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = ROOT / "data"
+RESULTS_DIR = ROOT / "results"
 SEED = 42
 LABEL_COL = "attack_cat"
 SAMPLE_SIZE = 150_000

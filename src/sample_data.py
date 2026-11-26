@@ -10,7 +10,7 @@ from split_data import split_data, IN_PATH
 OUT_DIR = Path(config.DATA_DIR) / "splits"
 NORMAL_TRAIN = 30_000
 NORMAL_VAL = 6_500
-NORMAL_TEST = 6_500
+#NORMAL_TEST = 6_500
 NEW_SIZE = 150_000
 
 
@@ -36,7 +36,8 @@ if __name__ == "__main__":
     out = {
         "train": cap_normal(train, NORMAL_TRAIN),
         "val": cap_normal(val, NORMAL_VAL),
-        "test_old": cap_normal(test_old, NORMAL_TEST),
+       # "test_old": cap_normal(test_old, NORMAL_TEST),
+        "test_old_full": test_old.reset_index(drop=True),
         "new": sample_new(new, NEW_SIZE),
         "held_out": held_out.reset_index(drop=True),
     }
