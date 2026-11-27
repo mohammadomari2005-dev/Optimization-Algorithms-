@@ -7,101 +7,111 @@ def add_bias(X):
     return np.hstack([X, ones])
 
 
-def sigmoid(z):
-    z = np.clip(z, -500, 500)
-    return 1 / (1 + np.exp(-z))
+def softmax(Z):
+    Z = Z - np.max(Z, axis=1, keepdims=True)
+    exp_Z = np.exp(Z)
+    return exp_Z / np.sum(exp_Z, axis=1, keepdims=True)
 
 
-def compute_loss(w, Xb, y):
-    p = sigmoid(Xb @ w)
-    p = np.clip(p, 1e-12, 1 - 1e-12)
-    loss = -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
+def one_hot(y, n_classes):
+    Y = np.zeros((len(y), n_classes))
+    Y[np.arange(len(y)), y] = 1
+    return Y
+
+
+def compute_loss(W, Xb, Y):
+    P = softmax(Xb @ W)
+    P = np.clip(P, 1e-12, 1)
+    loss = -np.mean(np.sum(Y * np.log(P), axis=1))
     return loss
 
 
-def compute_gradient(w, Xb, y):
-    p = sigmoid(Xb @ w)
-    error = p - y
-    gradient = Xb.T @ error / len(y)
+def compute_gradient(W, Xb, Y):
+    P = softmax(Xb @ W)
+    gradient = Xb.T @ (P - Y) / Xb.shape[0]
     return gradient
 
 
-def compute_hessian(w, Xb, y):
-    p = sigmoid(Xb @ w)
-    s = p * (1 - p)
-    H = Xb.T @ (Xb * s[:, None]) / len(y)
+def compute_hessian(W, Xb, Y):
+    n_samples = Xb.shape[0]
+    n_features = Xb.shape[1]
+    n_classes = W.shape[1]
+    P = softmax(Xb @ W)
+    H = np.zeros((n_classes * n_features, n_classes * n_features))
+    for a in range(n_classes):
+        for b in range(a, n_classes):
+            if a == b:
+                s = P[:, a] * (1 - P[:, a])
+            else:
+                s = -P[:, a] * P[:, b]
+            block = Xb.T @ (Xb * s[:, None]) / n_samples
+            H[a * n_features:(a + 1) * n_features, b * n_features:(b + 1) * n_features] = block
+            H[b * n_features:(b + 1) * n_features, a * n_features:(a + 1) * n_features] = block
     return H
 
 
-def gradient_descent(X, y, lr=0.1, n_iter=200):
+def gradient_descent(X, y, n_classes, lr=0.1, n_iter=200):
     Xb = add_bias(X)
-    w = np.zeros(Xb.shape[1])
+    Y = one_hot(y, n_classes)
+    W = np.zeros((Xb.shape[1], n_classes))
     losses = []
-
     start = time.perf_counter()
     for i in range(n_iter):
-        grad = compute_gradient(w, Xb, y)
-        w = w - lr * grad
-        losses.append(compute_loss(w, Xb, y))
+        grad = compute_gradient(W, Xb, Y)
+        W = W - lr * grad
+        losses.append(compute_loss(W, Xb, Y))
     elapsed = time.perf_counter() - start
+    return {"w": W, "losses": losses, "time": elapsed}
 
-    return {"w": w, "losses": losses, "time": elapsed}
 
-
-def sgd(X, y, lr=0.1, batch_size=128, n_epochs=20, seed=42):
+def sgd(X, y, n_classes, lr=0.1, batch_size=128, n_epochs=20, seed=42):
     Xb = add_bias(X)
+    Y = one_hot(y, n_classes)
     n = Xb.shape[0]
-    w = np.zeros(Xb.shape[1])
+    W = np.zeros((Xb.shape[1], n_classes))
     losses = []
     rng = np.random.default_rng(seed)
-
     start = time.perf_counter()
     for epoch in range(n_epochs):
         order = rng.permutation(n)
-
         for begin in range(0, n, batch_size):
             batch_ids = order[begin:begin + batch_size]
             X_batch = Xb[batch_ids]
-            y_batch = y[batch_ids]
-
-            grad = compute_gradient(w, X_batch, y_batch)
-            w = w - lr * grad
-
-        losses.append(compute_loss(w, Xb, y))
+            Y_batch = Y[batch_ids]
+            grad = compute_gradient(W, X_batch, Y_batch)
+            W = W - lr * grad
+        losses.append(compute_loss(W, Xb, Y))
     elapsed = time.perf_counter() - start
+    return {"w": W, "losses": losses, "time": elapsed}
 
-    return {"w": w, "losses": losses, "time": elapsed}
 
-
-def newton(X, y, n_iter=20, damping=1e-4):
+def newton(X, y, n_classes, n_iter=20, damping=1e-4):
     Xb = add_bias(X)
-    n_weights = Xb.shape[1]
-    w = np.zeros(n_weights)
+    Y = one_hot(y, n_classes)
+    n_features = Xb.shape[1]
+    W = np.zeros((n_features, n_classes))
     losses = []
-
     start = time.perf_counter()
     for i in range(n_iter):
-        grad = compute_gradient(w, Xb, y)
-        H = compute_hessian(w, Xb, y)
-        H = H + damping * np.eye(n_weights)
-
-        step = np.linalg.solve(H, grad)
-        w = w - step
-        losses.append(compute_loss(w, Xb, y))
-
+        grad = compute_gradient(W, Xb, Y)
+        H = compute_hessian(W, Xb, Y)
+        H = H + damping * np.eye(n_classes * n_features)
+        grad_flat = grad.T.reshape(-1)
+        step_flat = np.linalg.solve(H, grad_flat)
+        step = step_flat.reshape(n_classes, n_features).T
+        W = W - step
+        losses.append(compute_loss(W, Xb, Y))
         if np.linalg.norm(step) < 1e-8:
             break
     elapsed = time.perf_counter() - start
-
-    return {"w": w, "losses": losses, "time": elapsed}
-
-
-def predict_proba(w, X):
-    return sigmoid(add_bias(X) @ w)
+    return {"w": W, "losses": losses, "time": elapsed}
 
 
-def predict(w, X, threshold=0.5):
-    probabilities = predict_proba(w, X)
-    return (probabilities >= threshold).astype(int)
+def predict_proba(W, X):
+    return softmax(add_bias(X) @ W)
 
-#gradient_descent, sgd, newton, predict_proba, predict
+
+def predict(W, X, class_names):
+    probabilities = predict_proba(W, X)
+    best = np.argmax(probabilities, axis=1)
+    return np.array(class_names)[best]
