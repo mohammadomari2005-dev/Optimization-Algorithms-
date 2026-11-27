@@ -103,3 +103,5 @@ def predict_proba(w, X):
 def predict(w, X, threshold=0.5):
     probabilities = predict_proba(w, X)
     return (probabilities >= threshold).astype(int)
+
+#gradient_descent, sgd, newton, predict_proba, predict
