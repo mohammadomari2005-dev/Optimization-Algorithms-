@@ -92,6 +92,7 @@ def newton(X, y, n_classes, n_iter=20, damping=1e-4):
     W = np.zeros((n_features, n_classes))
     losses = []
     start = time.perf_counter()
+    loss = compute_loss(W, Xb, Y)
     for i in range(n_iter):
         grad = compute_gradient(W, Xb, Y)
         H = compute_hessian(W, Xb, Y)
@@ -99,9 +100,21 @@ def newton(X, y, n_classes, n_iter=20, damping=1e-4):
         grad_flat = grad.T.reshape(-1)
         step_flat = np.linalg.solve(H, grad_flat)
         step = step_flat.reshape(n_classes, n_features).T
-        W = W - step
-        losses.append(compute_loss(W, Xb, Y))
-        if np.linalg.norm(step) < 1e-8:
+
+        # backtracking: halve the step until the loss goes down
+        alpha = 1.0
+        new_loss = compute_loss(W - step, Xb, Y)
+        while new_loss >= loss and alpha > 1e-6:
+            alpha /= 2
+            new_loss = compute_loss(W - alpha * step, Xb, Y)
+        if new_loss >= loss:  # no step size improves the loss
+            losses.append(loss)
+            break
+
+        W = W - alpha * step
+        loss = new_loss
+        losses.append(loss)
+        if np.linalg.norm(alpha * step) < 1e-8:
             break
     elapsed = time.perf_counter() - start
     return {"w": W, "losses": losses, "time": elapsed}
