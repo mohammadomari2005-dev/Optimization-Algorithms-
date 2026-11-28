@@ -4,3 +4,4 @@ models/*
 !models/.gitkeep
 __pycache__/
 .ipynb_checkpoints/
+results/quick/
