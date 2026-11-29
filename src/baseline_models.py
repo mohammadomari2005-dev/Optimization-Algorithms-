@@ -61,12 +61,12 @@ def train_and_evaluate(model,model_name,model_id):
     return row,cm,training_time
 
 if __name__=="__main__":
-    #lr_model=LogisticRegression(max_iter=1000,random_state=42)
-    #row,cm,training_time=train_and_evaluate(lr_model,"Logistic Regression","logistic_regression")
+    lr_model=LogisticRegression(max_iter=1000,random_state=42)
+    row,cm,training_time=train_and_evaluate(lr_model,"Logistic Regression","logistic_regression")
 
-    #rf_model=RandomForestClassifier(n_estimators=50,random_state=42,n_jobs=-1)
-    #rf_row,rf_cm,rf_training_time=train_and_evaluate(rf_model,"Random Forest","random_forest")
-    #xgb_model=XGBClassifier(n_estimators=50,max_depth=6,learning_rate=0.1,objective="multi:softprob",random_state=42,n_jobs=-1,tree_method="hist",eval_metric="mlogloss")
-    #xgb_row,xgb_cm,xgb_training_time=train_and_evaluate(xgb_model,"XGBoost","xgboost")
+    rf_model=RandomForestClassifier(n_estimators=50,random_state=42,n_jobs=-1)
+    rf_row,rf_cm,rf_training_time=train_and_evaluate(rf_model,"Random Forest","random_forest")
+    xgb_model=XGBClassifier(n_estimators=50,max_depth=6,learning_rate=0.1,objective="multi:softprob",random_state=42,n_jobs=-1,tree_method="hist",eval_metric="mlogloss")
+    xgb_row,xgb_cm,xgb_training_time=train_and_evaluate(xgb_model,"XGBoost","xgboost")
     mlp_model=MLPClassifier(hidden_layer_sizes=(64,32),activation="relu",solver="adam",learning_rate_init=0.001,batch_size=256,max_iter=100,random_state=42)
     mlp_row,mlp_cm,mlp_training_time=train_and_evaluate(mlp_model,"MLP","mlp")
