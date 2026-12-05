@@ -27,10 +27,10 @@ git switch Tala        # or main, once the pull request is merged
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows (the prompt should start with (.venv))
-pip install pandas numpy scikit-learn scipy pyarrow joblib
+pip install -r requirements.txt
 ```
 
-`pyarrow` is needed to read and write `.parquet` files. Later tasks will also need packages such as `xgboost` and `shap`, which you install the same way.
+This installs everything the project needs, including `xgboost` and `shap`. `pandas` is kept below version 3, because `scenario_covariate.py` fails on pandas 3.
 
 ### 1.3 Put the raw data in place
 
@@ -155,7 +155,7 @@ from evaluate import evaluate
 row, cm = evaluate(y_test, model.predict(X_test), model="rf_baseline", scenario="covariate_shift")
 ```
 
-The path in `evaluate.py` is relative, so run your script from the project root.
+`evaluate.py` saves to the project's `results/results.csv` from any folder. Rerunning a model on the same scenario replaces its old row instead of adding a duplicate.
 
 ---
 
