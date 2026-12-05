@@ -13,6 +13,7 @@ from xgboost import XGBClassifier
 
 import config
 from ga_feature_selection import build_pre, FEATURES as ALL_FEATURES
+from preprocess import CATEGORICAL
 
 LABEL = config.LABEL_COL
 SPLITS = Path(config.DATA_DIR) / "splits"
