@@ -29,11 +29,8 @@ models = {
 joblib.dump(models["XGBoost baseline"], xc.MODELS / "xgb_baseline.joblib")
 joblib.dump(models["XGBoost GA features"], xc.MODELS / "xgb_ga_features.joblib")
 
-# rare classes: attack types under 1% of the training data
-shares = train[xc.LABEL].value_counts(normalize=True)
-RARE = sorted(c for c, s in shares.items() if s < 0.01)
-EMERGING = xc.config.EMERGING_CLASS
-print("rare classes:", RARE, "| emerging class:", EMERGING)
+RARE = xc.rare_classes(train[xc.LABEL])
+print("rare classes:", RARE, "| emerging class:", xc.config.EMERGING_CLASS)
 
 sets = {"val": None, **xc.eval_sets()}
 summary = []
@@ -42,17 +39,7 @@ for set_name, path in sets.items():
     y = df[xc.LABEL].to_numpy()
     for model_name, bundle in models.items():
         row, _ = evaluate(y, xc.predict(bundle, df), model_name, set_name)
-        if EMERGING in set(y):
-            special = row.get(f"recall_{EMERGING}", 0.0)
-            special_name = f"{EMERGING} recall"
-        else:
-            rare = [row[f"recall_{c}"] for c in RARE if f"recall_{c}" in row and c in set(y)]
-            special = sum(rare) / len(rare) if rare else float("nan")
-            special_name = "mean rare-class recall"
-        summary.append({"scenario": set_name, "model": model_name,
-                        "accuracy": row["accuracy"], "macro_f1": row["macro_f1"],
-                        "rare_or_emerging_recall": special, "which_recall": special_name,
-                        "rows": len(df)})
+        summary.append(xc.summary_row(row, y, set_name, model_name, RARE))
     print(f"evaluated {set_name} ({len(df)} rows)")
 
 table = pd.DataFrame(summary)
