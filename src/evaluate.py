@@ -1,8 +1,10 @@
-import os
+from pathlib import Path
+
 import pandas as pd
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, confusion_matrix
 
-RESULTS_FILE = "results/results.csv"
+# absolute path, so scripts work from any folder
+RESULTS_FILE = Path(__file__).resolve().parents[1] / "results" / "results.csv"
 
 
 def evaluate(y_true, y_pred, model, scenario):
@@ -18,8 +20,12 @@ def evaluate(y_true, y_pred, model, scenario):
         row[f"recall_{lab}"] = rc
 
     df = pd.DataFrame([row])
-    if os.path.exists(RESULTS_FILE):
-        df = pd.concat([pd.read_csv(RESULTS_FILE), df], ignore_index=True)
+    if RESULTS_FILE.exists():
+        old = pd.read_csv(RESULTS_FILE)
+        # rerunning replaces the old row for this model and scenario
+        same = (old["model"] == model) & (old["scenario"] == scenario)
+        df = pd.concat([old[~same], df], ignore_index=True)
+    RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(RESULTS_FILE, index=False)
 
     cm = confusion_matrix(y_true, y_pred, labels=labels)
