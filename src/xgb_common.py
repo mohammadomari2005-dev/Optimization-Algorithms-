@@ -161,6 +161,30 @@ def summary_row(row, y, set_name, model_name, rare):
             "which_recall": which, "rows": len(y)}
 
 
+def shap_by_feature(bundle, df):
+    """Exact TreeSHAP values of a train_bundle model, per original feature.
+
+    One-hot columns of proto, state and service are summed back into one value.
+    Returns (values with shape (records, classes, features), class names).
+    """
+    import xgboost as xgb
+    pre, features = bundle["pre"], bundle["features"]
+    categorical = [f for f in features if f in CATEGORICAL]
+
+    def owner(col):
+        kind, name = col.split("__", 1)
+        if kind == "cat":
+            return next(f for f in categorical if name.startswith(f + "_"))
+        return name
+
+    encoded = list(pre.get_feature_names_out())
+    group = np.zeros((len(encoded), len(features)))
+    group[np.arange(len(encoded)), [features.index(owner(c)) for c in encoded]] = 1
+    X = pre.transform(df[features])
+    contrib = bundle["model"].get_booster().predict(xgb.DMatrix(X), pred_contribs=True)
+    return contrib[:, :, :-1] @ group, list(bundle["encoder"].classes_)   # drop bias column
+
+
 # ---- models trained on the SHAP tables (Tasks 18-20) ----
 XAI_DIR = ROOT / "xai_datasets"
 
