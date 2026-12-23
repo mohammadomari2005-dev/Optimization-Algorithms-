@@ -1,0 +1,36 @@
+Scenario,Setting,Model,Accuracy,Macro-F1,Rare/emerging-class recall
+P(X) shift,covariate shift (ct_dst_src_ltm),Original model (all 41 features),0.94844,0.496027691312094,0.3003743119729334
+P(X) shift,covariate shift (ct_dst_src_ltm),"GA features (13), default settings",0.94804,0.4636893683645395,0.3211445235570368
+P(X) shift,covariate shift (ct_dst_src_ltm),Optimized model (GA features + PSO),0.94898,0.5200372826042252,0.3300068171489168
+P(X) shift,covariate shift (ct_dst_src_ltm),XAI-based retrained model,0.94824,0.4632757968294449,0.2497632934403878
+P(X) shift,covariate shift (ct_dst_src_ltm),XAI-based optimized model,0.94838,0.4645348638565046,0.2368391152855627
+P(Y) shift,20% attacks,Original model (all 41 features),0.935203239838008,0.5483763781340336,0.3280839258780435
+P(Y) shift,20% attacks,"GA features (13), default settings",0.9328533573321334,0.5407647097232176,0.3732048588666236
+P(Y) shift,20% attacks,Optimized model (GA features + PSO),0.935303234838258,0.5739400183538935,0.3960097500538677
+P(Y) shift,20% attacks,XAI-based retrained model,0.9332033398330084,0.5499253144580462,0.3266631652661064
+P(Y) shift,20% attacks,XAI-based optimized model,0.9345532723363832,0.5497568379637304,0.313077731092437
+P(Y) shift,40% attacks,Original model (all 41 features),0.89735,0.5543964521205517,0.3199521959801211
+P(Y) shift,40% attacks,"GA features (13), default settings",0.8917,0.5523078566093916,0.3695840039284047
+P(Y) shift,40% attacks,Optimized model (GA features + PSO),0.89705,0.5820311294810394,0.3865469190021833
+P(Y) shift,40% attacks,XAI-based retrained model,0.89385,0.5669875524715164,0.336869251100519
+P(Y) shift,40% attacks,XAI-based optimized model,0.8949,0.5582747106956449,0.3177821137731957
+P(Y|X) concept drift,15% labels flipped,Original model (all 41 features),0.8161,0.2829752168036225,0.0163640217003976
+P(Y|X) concept drift,15% labels flipped,"GA features (13), default settings",0.81586,0.281695037132438,0.0198057019114884
+P(Y|X) concept drift,15% labels flipped,Optimized model (GA features + PSO),0.81668,0.2855703178320421,0.0165644126883664
+P(Y|X) concept drift,15% labels flipped,XAI-based retrained model,0.8162,0.2838160479314097,0.0168056352562207
+P(Y|X) concept drift,15% labels flipped,XAI-based optimized model,0.81648,0.2840303552009227,0.0148781025734042
+P(Y|X) concept drift,30% labels flipped,Original model (all 41 features),0.67336,0.2110144219646049,0.0095717917205044
+P(Y|X) concept drift,30% labels flipped,"GA features (13), default settings",0.67264,0.20884443223875,0.0116603824905014
+P(Y|X) concept drift,30% labels flipped,Optimized model (GA features + PSO),0.67378,0.2122501727233116,0.0095704679837332
+P(Y|X) concept drift,30% labels flipped,XAI-based retrained model,0.67332,0.2103652666566496,0.0089212641882695
+P(Y|X) concept drift,30% labels flipped,XAI-based optimized model,0.67372,0.2110777973882936,0.0082678309780996
+P(Y|X) concept drift,45% labels flipped,Original model (all 41 features),0.52992,0.1603347837874417,0.0052180180686147
+P(Y|X) concept drift,45% labels flipped,"GA features (13), default settings",0.52946,0.1596426931874568,0.006347773616539
+P(Y|X) concept drift,45% labels flipped,Optimized model (GA features + PSO),0.53006,0.1609037881263161,0.0052273115897418
+P(Y|X) concept drift,45% labels flipped,XAI-based retrained model,0.52978,0.1599548032483448,0.0046369570795972
+P(Y|X) concept drift,45% labels flipped,XAI-based optimized model,0.52984,0.1600124170353619,0.0044650342893753
+Emerging class,February incl. Reconnaissance,Original model (all 41 features),0.9483736775088166,0.4160913474870146,0.0
+Emerging class,February incl. Reconnaissance,"GA features (13), default settings",0.9475070166198892,0.4353276123937141,0.0
+Emerging class,February incl. Reconnaissance,Optimized model (GA features + PSO),0.9490270064866234,0.4545927322932409,0.0
+Emerging class,February incl. Reconnaissance,XAI-based retrained model,0.9487203418643876,0.4427753599904817,0.0
+Emerging class,February incl. Reconnaissance,XAI-based optimized model,0.94870034199772,0.4303784860244897,0.0
