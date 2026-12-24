@@ -1,0 +1,17 @@
+feature
+proto
+state
+sbytes
+sttl
+service
+dpkts
+swin
+smeansz
+dmeansz
+res_bdy_len
+djit
+is_sm_ips_ports
+ct_state_ttl
+ct_flw_http_mthd
+ct_ftp_cmd
+ct_srv_src
