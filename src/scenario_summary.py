@@ -30,6 +30,13 @@ def summarize(name, df, train, feats):
     }
     if "attack_cat_orig" in df.columns:
         row["labels_changed"] = round((df["attack_cat"] != df["attack_cat_orig"]).mean(), 4)
+
+    original = df["attack_cat_orig"] if "attack_cat_orig" in df.columns else df["attack_cat"]
+    normal = df[original == "Normal"]
+    train_normal = train[train["attack_cat"] == "Normal"]
+    if len(normal) > 0:
+        ks_normal = [ks_2samp(train_normal[c], normal[c]).statistic for c in feats]
+        row["mean_ks_normal"] = round(sum(ks_normal) / len(ks_normal), 4)
     return row
 
 

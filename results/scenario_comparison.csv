@@ -1,15 +1,18 @@
-dataset,rows,attack_share,has_reconnaissance,mean_ks,max_ks,top_ks_feature,labels_changed
-"train (Jan, reference)",38777,0.2263,False,0.0,0.0,dur,
-test_old_full (Jan),153219,0.0123,False,0.0731,0.2134,sttl,
-"new (Feb, all)",150001,0.0824,True,0.0551,0.2053,ackdat,
-concept_drift_normalattack_15,50000,0.2006,False,0.0587,0.2065,ackdat,0.15
-concept_drift_normalattack_30,50000,0.3284,False,0.0587,0.2065,ackdat,0.3
-concept_drift_normalattack_45,50000,0.4592,False,0.0587,0.2065,ackdat,0.45
-concept_drift_randomclass_15,50000,0.21,False,0.0587,0.2065,ackdat,0.15
-concept_drift_randomclass_30,50000,0.3474,False,0.0587,0.2065,ackdat,0.3
-concept_drift_randomclass_45,50000,0.4867,False,0.0587,0.2065,ackdat,0.45
-covariate_shift,50000,0.072,False,0.0747,0.4612,ct_dst_src_ltm,
-emerging_class,150001,0.0824,True,0.0551,0.2053,ackdat,
-emerging_class_january_control,1740,1.0,True,0.3738,0.8459,dmeansz,
-label_shift_20,20001,0.2,False,0.0459,0.2095,ct_dst_src_ltm,
-label_shift_40,20000,0.4,False,0.0937,0.2121,ct_dst_src_ltm,
+dataset,rows,attack_share,has_reconnaissance,mean_ks,max_ks,top_ks_feature,mean_ks_normal,labels_changed
+"train (Jan, reference)",38777,0.2263,False,0.0,0.0,dur,0.0,
+test_old_full (Jan),152641,0.0097,False,0.0744,0.2162,ct_state_ttl,0.0034,
+"new (Feb, all)",150001,0.0824,True,0.0551,0.2053,ackdat,0.0452,
+concept_drift_normalattack_15,50000,0.2006,False,0.0587,0.2065,ackdat,0.0445,0.15
+concept_drift_normalattack_30,50000,0.3284,False,0.0587,0.2065,ackdat,0.0445,0.3
+concept_drift_normalattack_45,50000,0.4592,False,0.0587,0.2065,ackdat,0.0445,0.45
+concept_drift_randomclass_15,50000,0.21,False,0.0587,0.2065,ackdat,0.0445,0.15
+concept_drift_randomclass_30,50000,0.3474,False,0.0587,0.2065,ackdat,0.0445,0.3
+concept_drift_randomclass_45,50000,0.4867,False,0.0587,0.2065,ackdat,0.0445,0.45
+concept_drift_swap_15,50000,0.072,False,0.0587,0.2065,ackdat,0.0445,0.0216
+concept_drift_swap_30,50000,0.072,False,0.0587,0.2065,ackdat,0.0445,0.0432
+concept_drift_swap_45,50000,0.072,False,0.0587,0.2065,ackdat,0.0445,0.0648
+covariate_shift,50000,0.072,False,0.0747,0.4612,ct_dst_src_ltm,0.0863,
+emerging_class,150001,0.0824,True,0.0551,0.2053,ackdat,0.0452,
+emerging_class_january_control,1740,1.0,True,0.3738,0.8459,dmeansz,,
+label_shift_20,20001,0.2,False,0.0459,0.2095,ct_dst_src_ltm,0.0465,
+label_shift_40,20000,0.4,False,0.0937,0.2121,ct_dst_src_ltm,0.0466,
