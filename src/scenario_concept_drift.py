@@ -58,6 +58,7 @@ def flip_normal_attack(df, rate, seed):
 
     labels[idx] = new_labels
     out["attack_cat"] = labels
+    out["label"] = (out["attack_cat"] != "Normal").astype(int)
     return out
 
 

@@ -7,10 +7,10 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 import config
 from split_data import split_data, IN_PATH
 
+
 OUT_DIR = Path(config.DATA_DIR) / "splits"
 NORMAL_TRAIN = 30_000
 NORMAL_VAL = 6_500
-#NORMAL_TEST = 6_500
 NEW_SIZE = 150_000
 
 
@@ -36,11 +36,20 @@ if __name__ == "__main__":
     out = {
         "train": cap_normal(train, NORMAL_TRAIN),
         "val": cap_normal(val, NORMAL_VAL),
-       # "test_old": cap_normal(test_old, NORMAL_TEST),
         "test_old_full": test_old.reset_index(drop=True),
         "new": sample_new(new, NEW_SIZE),
         "held_out": held_out.reset_index(drop=True),
     }
+    skip = ["label", "attack_cat", "period", "stime", "ltime"]
+    cols = [c for c in out["train"].columns if c not in skip]
+    seen = out["train"][cols].drop_duplicates()
+
+    for name in ["val", "test_old_full"]:
+        d = out[name]
+        match = d[cols].merge(seen, how="left", indicator=True)
+        dup = (match["_merge"] == "both").to_numpy()
+        print(f"{name}: removed {dup.sum()} rows already in train")
+        out[name] = d[~dup].reset_index(drop=True)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, d in out.items():
