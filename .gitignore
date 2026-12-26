@@ -4,3 +4,6 @@ models/*
 !models/.gitkeep
 __pycache__/
 .ipynb_checkpoints/
+.venv/
+results/quick/
+xai_datasets/*.parquet

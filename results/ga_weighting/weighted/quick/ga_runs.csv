@@ -1,0 +1,2 @@
+seed,n_features,macro_f1_val,fitness,features
+42,14,0.5557,0.5386,proto dbytes dttl sloss dloss service dwin smeansz trans_depth dintpkt ct_dst_ltm ct_src_ltm ct_src_dport_ltm ct_dst_sport_ltm

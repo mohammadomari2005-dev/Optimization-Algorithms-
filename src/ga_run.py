@@ -22,6 +22,7 @@ RESULTS = Path(config.DATA_DIR).parent / "results"
 if len(sys.argv) > 1 and sys.argv[1] == "quick":   # fast test run
     GENERATIONS = 3
     SEEDS = [42]
+    RESULTS = RESULTS / "quick"   # keep the real results untouched
 
 
 def tournament(pop, fits, rng):
@@ -74,7 +75,7 @@ def run_ga(seed):
 
 
 if __name__ == "__main__":
-    RESULTS.mkdir(exist_ok=True)
+    RESULTS.mkdir(parents=True, exist_ok=True)
     runs, all_hist = [], []
     t0 = time.time()
     for seed in SEEDS:

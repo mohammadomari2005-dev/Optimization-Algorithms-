@@ -1,0 +1,15 @@
+set,spearman_vs_old_test,top5_overlap,top5
+train,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+val,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+test_old_full,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+concept_drift_normalattack_15,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+concept_drift_normalattack_30,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+concept_drift_normalattack_45,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+concept_drift_randomclass_15,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+concept_drift_randomclass_30,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+concept_drift_randomclass_45,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+covariate_shift,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+emerging_class,1.0,5,sttl sbytes smeansz dbytes ct_srv_src
+emerging_class_january_control,0.8681318681318682,4,smeansz ct_srv_src sbytes sttl tcprtt
+label_shift_20,0.9945054945054945,5,sttl sbytes smeansz ct_srv_src dbytes
+label_shift_40,0.989010989010989,5,sttl sbytes smeansz ct_srv_src dbytes
