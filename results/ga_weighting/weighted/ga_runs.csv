@@ -1,0 +1,4 @@
+seed,n_features,macro_f1_val,fitness,features
+42,17,0.6314,0.6107,proto sbytes dbytes sttl sloss service dpkts dwin smeansz dmeansz trans_depth dintpkt ct_state_ttl ct_flw_http_mthd ct_srv_src ct_dst_ltm ct_dst_sport_ltm
+43,16,0.6454,0.6259,proto state sbytes sttl service dpkts swin smeansz dmeansz res_bdy_len djit is_sm_ips_ports ct_state_ttl ct_flw_http_mthd ct_ftp_cmd ct_srv_src
+44,14,0.605,0.5879,sbytes sttl dpkts dtcpb smeansz dmeansz trans_depth res_bdy_len synack is_sm_ips_ports ct_dst_ltm ct_src_ltm ct_dst_sport_ltm ct_dst_src_ltm
