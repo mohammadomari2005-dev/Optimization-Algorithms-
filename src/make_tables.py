@@ -20,9 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 OUT = RES / "tables"
 
+N_GA = len(pd.read_csv(RES / "ga_best_features.csv"))   # number of GA features
+
 MODELS = {   # name in results.csv -> name in the report
     "XGBoost baseline": "Original model (all 41 features)",
-    "XGBoost GA features": "GA features (13), default settings",
+    "XGBoost GA features": f"GA features ({N_GA}), default settings",
     "XGBoost optimized": "Optimized model (GA features + PSO)",
     "XAI retrained": "XAI-based retrained model",
     "XAI optimized": "XAI-based optimized model",
@@ -56,6 +58,12 @@ if __name__ == "__main__":
     summary = pd.read_csv(RES / "scenario_table.csv")
     sections = []
 
+    # numbers used in the titles, read from the results instead of typed by hand
+    rows_of = summary.drop_duplicates("scenario").set_index("scenario")["rows"]
+    n_test = rows_of["test_old_full"]
+    n_recon = rows_of["emerging_class_january_control"]
+    val_f1 = summary[summary["scenario"] == "val"].set_index("model")["macro_f1"]
+
     # 1. overall, historical test window
     t1 = results[(results["scenario"] == "test_old_full") & results["model"].isin(MODELS)]
     t1 = t1.set_index("model").loc[list(MODELS)]
@@ -63,7 +71,7 @@ if __name__ == "__main__":
                        "Precision (macro)": t1["precision"].values,
                        "Recall (macro)": t1["recall"].values, "Macro-F1": t1["macro_f1"].values})
     sections.append(("Table 1. Overall performance on the historical test window "
-                     "(January, 153,219 records, natural class mix)", t1))
+                     f"(January, {n_test:,} records, natural class mix)", t1))
 
     # 2. scenario-specific
     rows = []
@@ -75,8 +83,8 @@ if __name__ == "__main__":
                          "Rare/emerging-class recall": r["rare_or_emerging_recall"]})
     t2 = pd.DataFrame(rows)
     sections.append(("Table 2. Scenario-specific evaluation. Rare/emerging-class recall = "
-                     "Reconnaissance recall for the emerging class, otherwise mean recall of the "
-                     "rare classes (Analysis, Backdoors, Shellcode, Worms). Concept drift with "
+                     "Reconnaissance recall for the emerging class; empty elsewhere, because the "
+                     "rare classes were removed from the training data. Concept drift with "
                      "Normal/attack flips gives almost identical numbers (results/scenario_table.csv)", t2))
 
     # 3. per-class recall, historical test window
@@ -101,7 +109,7 @@ if __name__ == "__main__":
         "Optimized model": [xgb["params"][k] for k in base],
         "XAI-based optimized model": [xai["params"][k] for k in base],
     }, dtype=object)
-    t4.loc[len(t4)] = ["Validation macro-F1", "", "0.561 / 0.586",
+    t4.loc[len(t4)] = ["Validation macro-F1", "", f"{val_f1['XGBoost baseline']:.3f} / {val_f1['XAI retrained']:.3f}",
                        round(xgb["val_macro_f1"], 3), round(xai["val_macro_f1"], 3)]
     sections.append(("Table 4. Best hyperparameters (PSO: 10 particles, 15 iterations, "
                      "w=0.7, c1=c2=1.5, objective = 1 - validation macro-F1)", t4.astype(str)))
@@ -120,7 +128,7 @@ if __name__ == "__main__":
     t5b = upd.rename(columns={"model": "Model", "accuracy": "Accuracy", "macro_f1": "Macro-F1",
                               "Reconnaissance_recall": "Reconnaissance recall",
                               "Reconnaissance_precision": "Reconnaissance precision"})
-    sections.append(("Table 5b. Emerging class after adding 1,740 labeled January "
+    sections.append((f"Table 5b. Emerging class after adding {n_recon:,} labeled January "
                      "Reconnaissance records and retraining (tested on February). "
                      "Before: Reconnaissance recall 0", t5b))
 
@@ -136,12 +144,22 @@ if __name__ == "__main__":
                         "Subset similarity (Jaccard)": fs["subset_similarity_jaccard"]})
     sections.append(("Table 6a. Feature selection: GA vs PSO vs SA, 5 seeds, "
                      "450 fitness evaluations each", t6a))
-    opt = pd.read_csv(RES / "optimizer_comparison_real.csv")
+    opt = pd.read_csv(RES / "optimizer_comparison_ga_selected.csv")
     t6b = opt[["method", "iterations", "final_train_loss", "time_sec", "val_accuracy",
                "val_macro_f1"]].rename(columns={
         "method": "Method", "iterations": "Iterations / epochs", "final_train_loss": "Final train loss",
         "time_sec": "Seconds (this machine)", "val_accuracy": "Val accuracy", "val_macro_f1": "Val macro-F1"})
     sections.append(("Table 6b. GD vs SGD vs Newton's method, softmax logistic regression", t6b))
+
+    # 7. GA settings experiments
+    ga = pd.read_csv(RES / "ga_experiments_summary.csv")
+    t7 = ga.rename(columns={"experiment": "Experiment", "pop_size": "Population",
+                            "crossover": "Crossover rate", "mutation": "Mutation rate",
+                            "runs": "Runs", "fitness_mean": "Fitness (mean)",
+                            "fitness_std": "Fitness (std)", "f1_mean": "Val macro-F1",
+                            "features_mean": "Features"})
+    sections.append(("Table 7. GA settings, one changed at a time, same number of "
+                     "fitness evaluations", t7))
 
     text = ["# Report tables (generated by src/make_tables.py)\n"]
     for i, (title, df) in enumerate(sections, 1):
