@@ -1,3 +1,4 @@
+import json
 import sys
 import time
 from pathlib import Path
@@ -10,7 +11,8 @@ import config
 from ga_feature_selection import evaluate_subset, FEATURES, LAMBDA
 
 POP_SIZE = 20
-GENERATIONS = 25
+BUDGET = 450           # different feature subsets tried per run
+MAX_GENERATIONS = 200  # safety stop if few new subsets appear
 ELITE = 2              # best chromosomes copied unchanged to the next generation
 TOURNAMENT_K = 3
 CROSSOVER_PROB = 0.8
@@ -20,7 +22,7 @@ N = len(FEATURES)
 RESULTS = Path(config.DATA_DIR).parent / "results"
 
 if len(sys.argv) > 1 and sys.argv[1] == "quick":   # fast test run
-    GENERATIONS = 3
+    BUDGET = 60
     SEEDS = [42]
     RESULTS = RESULTS / "quick"   # keep the real results untouched
 
@@ -30,7 +32,17 @@ def tournament(pop, fits, rng):
     return pop[idx[np.argmax(fits[idx])]]
 
 
-def run_ga(seed):
+def best_settings():
+    """Settings chosen by ga_experiments.py, or the original ones if it was not run."""
+    path = Path(config.DATA_DIR).parent / "results" / "ga_best_settings.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"pop_size": POP_SIZE, "crossover": CROSSOVER_PROB, "mutation": MUTATION_PROB}
+
+
+def run_ga(seed, pop_size=POP_SIZE, crossover=CROSSOVER_PROB, mutation=MUTATION_PROB,
+           budget=None):
+    budget = budget or BUDGET
     rng = np.random.default_rng(seed)
     cache = {}
 
@@ -40,46 +52,49 @@ def run_ga(seed):
             cache[key] = evaluate_subset(key)   # (macro-F1, fitness)
         return cache[key]
 
-    pop = [rng.integers(0, 2, size=N) for _ in range(POP_SIZE - 1)]
+    pop = [rng.integers(0, 2, size=N) for _ in range(pop_size - 1)]
     pop.append(np.ones(N, dtype=int))           # include "all features"
     history = []
 
-    for gen in range(GENERATIONS + 1):
+    for gen in range(MAX_GENERATIONS + 1):
         fits = np.array([fit_of(c)[1] for c in pop])
         history.append({"seed": seed, "generation": gen,
                         "best_fitness": fits.max(), "mean_fitness": fits.mean(),
                         "evaluations": len(cache)})
         print(f"seed {seed} gen {gen:2d}: best={fits.max():.4f} "
               f"mean={fits.mean():.4f} evals={len(cache)}", flush=True)
-        if gen == GENERATIONS:
+        if len(cache) >= budget:
             break
 
         order = np.argsort(-fits)
         new_pop = [pop[i].copy() for i in order[:ELITE]]
-        while len(new_pop) < POP_SIZE:
+        while len(new_pop) < pop_size:
             p1 = tournament(pop, fits, rng)
             p2 = tournament(pop, fits, rng)
-            if rng.random() < CROSSOVER_PROB:   # uniform crossover
+            if rng.random() < crossover:   # uniform crossover
                 mask = rng.integers(0, 2, size=N).astype(bool)
                 c1, c2 = np.where(mask, p1, p2), np.where(mask, p2, p1)
             else:
                 c1, c2 = p1.copy(), p2.copy()
             for c in (c1, c2):
-                flip = rng.random(N) < MUTATION_PROB
+                flip = rng.random(N) < mutation
                 c[flip] = 1 - c[flip]
                 new_pop.append(c)
-        pop = new_pop[:POP_SIZE]
+        pop = new_pop[:pop_size]
 
-    best = max(cache, key=lambda k: cache[k][1])
+    tried = list(cache)[:budget]                # same number of tries for every setting
+    best = max(tried, key=lambda k: cache[k][1])
     return best, cache[best], history
 
 
 if __name__ == "__main__":
     RESULTS.mkdir(parents=True, exist_ok=True)
+    settings = best_settings()
+    print("GA settings:", settings)
     runs, all_hist = [], []
     t0 = time.time()
     for seed in SEEDS:
-        best, (f1, fit), hist = run_ga(seed)
+        best, (f1, fit), hist = run_ga(seed, **settings)
         sel = [f for f, m in zip(FEATURES, best) if m]
         runs.append({"seed": seed, "n_features": len(sel), "macro_f1_val": round(f1, 4),
                      "fitness": round(fit, 4), "features": " ".join(sel)})

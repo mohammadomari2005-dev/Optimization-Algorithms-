@@ -50,8 +50,19 @@ def add_period(df):
     return df
 
 
+def drop_feature_duplicates(df):
+    # صفوف متطابقة بكل الميزات والليبل، حتى لو اختلف الوقت أو الـ IP
+    cols = [c for c in df.columns if c not in ["stime", "ltime"]]
+    before = len(df)
+    df = df.drop_duplicates(subset=cols).reset_index(drop=True)
+    print("feature duplicates removed:", before - len(df))
+    return df
+
+
 if __name__ == "__main__":
     df = add_period(clean(load_raw()))
+    print("before:\n", pd.crosstab(df["period"], df["attack_cat"]))
+    df = drop_feature_duplicates(df)
     print("shape:", df.shape)
     print(df["period"].value_counts())
     print(pd.crosstab(df["period"], df["attack_cat"]))

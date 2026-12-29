@@ -13,6 +13,11 @@ NORMAL_TRAIN = 30_000
 NORMAL_VAL = 6_500
 NEW_SIZE = 150_000
 
+# attack types under 1% of the training data: removed from every split and
+# kept in a separate file (data/rare_classes.parquet)
+RARE_CLASSES = ["Analysis", "Backdoors", "Shellcode", "Worms"]
+RARE_PATH = Path(config.DATA_DIR) / "rare_classes.parquet"
+
 
 def cap_normal(d, n):
     normal = d[d["attack_cat"] == "Normal"]
@@ -31,6 +36,12 @@ def sample_new(new, size):
 
 if __name__ == "__main__":
     df = pd.read_parquet(IN_PATH)
+
+    is_rare = df["attack_cat"].isin(RARE_CLASSES)
+    df[is_rare].reset_index(drop=True).to_parquet(RARE_PATH, index=False)
+    print("rare classes set aside:\n", pd.crosstab(df[is_rare]["attack_cat"], df[is_rare]["period"]))
+    df = df[~is_rare]
+
     train, val, test_old, new, held_out = split_data(df)
 
     out = {
