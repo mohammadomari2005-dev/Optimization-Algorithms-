@@ -1,28 +1,13 @@
 {
   "params": {
-    "n_estimators": 454,
-    "max_depth": 8,
-    "learning_rate": 0.1149,
-    "subsample": 0.796,
-    "colsample_bytree": 0.699,
-    "min_child_weight": 1.16
+    "n_estimators": 430,
+    "max_depth": 10,
+    "learning_rate": 0.1516,
+    "subsample": 0.665,
+    "colsample_bytree": 1.0,
+    "min_child_weight": 8.55
   },
-  "val_macro_f1": 0.6246363253003239,
-  "features": [
-    "proto",
-    "state",
-    "sbytes",
-    "dbytes",
-    "sttl",
-    "dloss",
-    "service",
-    "spkts",
-    "smeansz",
-    "tcprtt",
-    "ct_flw_http_mthd",
-    "ct_srv_src",
-    "ct_dst_sport_ltm"
-  ],
+  "val_macro_f1": 0.8060683809654211,
   "pso": {
     "particles": 10,
     "iterations": 15,
@@ -57,5 +42,5 @@
       10
     ]
   },
-  "seconds": 648.4087575999984
+  "seconds": 1259.6050715000601
 }
