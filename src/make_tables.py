@@ -9,6 +9,7 @@ Tables:
   3  per-class recall on the historical test window
   4  best hyperparameters of the tuned models
   5  emerging class: unknown detection and update with labeled examples
+  5c removed rare classes tested as unseen attacks
   6  optimization algorithms: GA vs PSO vs SA, and GD vs SGD vs Newton
 """
 import json
@@ -33,9 +34,9 @@ SCENARIOS = {  # file name -> (shift type, description)
     "covariate_shift": ("P(X) shift", "covariate shift (ct_dst_src_ltm)"),
     "label_shift_20": ("P(Y) shift", "20% attacks"),
     "label_shift_40": ("P(Y) shift", "40% attacks"),
-    "concept_drift_randomclass_15": ("P(Y|X) concept drift", "15% labels flipped"),
-    "concept_drift_randomclass_30": ("P(Y|X) concept drift", "30% labels flipped"),
-    "concept_drift_randomclass_45": ("P(Y|X) concept drift", "45% labels flipped"),
+    "concept_drift_swap_15": ("P(Y|X) concept drift", "15% of attack records swapped"),
+    "concept_drift_swap_30": ("P(Y|X) concept drift", "30% of attack records swapped"),
+    "concept_drift_swap_45": ("P(Y|X) concept drift", "45% of attack records swapped"),
     "emerging_class": ("Emerging class", "February incl. Reconnaissance"),
 }
 
@@ -84,8 +85,7 @@ if __name__ == "__main__":
     t2 = pd.DataFrame(rows)
     sections.append(("Table 2. Scenario-specific evaluation. Rare/emerging-class recall = "
                      "Reconnaissance recall for the emerging class; empty elsewhere, because the "
-                     "rare classes were removed from the training data. Concept drift with "
-                     "Normal/attack flips gives almost identical numbers (results/scenario_table.csv)", t2))
+                     "rare classes were removed from the training data", t2))
 
     # 3. per-class recall, historical test window
     test = results[(results["scenario"] == "test_old_full") & results["model"].isin(MODELS)]
@@ -131,6 +131,14 @@ if __name__ == "__main__":
     sections.append((f"Table 5b. Emerging class after adding {n_recon:,} labeled January "
                      "Reconnaissance records and retraining (tested on February). "
                      "Before: Reconnaissance recall 0", t5b))
+
+    rare = pd.read_csv(RES / "rare_unseen.csv")
+    t5c = rare.rename(columns={"model": "Model", "unseen_class": "Unseen class",
+                               "records": "February records",
+                               "flagged_unknown": "Flagged as unknown (recall)",
+                               "mostly_predicted_as": "Mostly predicted as"})
+    sections.append(("Table 5c. Removed rare classes tested as unseen attacks (February); "
+                     "threshold flags 5% of known validation records", t5c))
 
     # 6. optimization algorithms
     fs = pd.read_csv(RES / "fs_compare_summary.csv")

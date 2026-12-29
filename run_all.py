@@ -14,11 +14,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 RESULTS, BACKUP = ROOT / "results", ROOT / "results_9classes"
 STEPS = ["sample_data", "preprocess", "scenario_covariate", "scenario_label_shift",
-         "scenario_concept_drift", "scenario_concept_drift_swap", "scenario_emerging",
+         "scenario_concept_drift", "scenario_emerging",
          "scenario_summary", "shift_tests",
          "ga_experiments", "ga_run", "build_selected_dataset", "baseline_models",
          "tune_xgb_pso", "evaluate_xgb_scenarios", "run_optimizer_real",
-         "shap_table", "tune_xai_pso", "evaluate_xai_scenarios", "unknown_detection",
+         "shap_table", "tune_xai_pso", "evaluate_xai_scenarios", "unknown_detection","rare_unseen",
          "drift_retrain", "fs_compare", "make_tables"]
 
 if not pd.__version__.startswith("2."):
