@@ -1,36 +1,36 @@
 Scenario,Setting,Model,Accuracy,Macro-F1,Rare/emerging-class recall
-P(X) shift,covariate shift (ct_dst_src_ltm),Original model (all 41 features),0.94844,0.496027691312094,0.3003743119729334
-P(X) shift,covariate shift (ct_dst_src_ltm),"GA features (13), default settings",0.94804,0.4636893683645395,0.3211445235570368
-P(X) shift,covariate shift (ct_dst_src_ltm),Optimized model (GA features + PSO),0.94898,0.5200372826042252,0.3300068171489168
-P(X) shift,covariate shift (ct_dst_src_ltm),XAI-based retrained model,0.94824,0.4632757968294449,0.2497632934403878
-P(X) shift,covariate shift (ct_dst_src_ltm),XAI-based optimized model,0.94838,0.4645348638565046,0.2368391152855627
-P(Y) shift,20% attacks,Original model (all 41 features),0.935203239838008,0.5483763781340336,0.3280839258780435
-P(Y) shift,20% attacks,"GA features (13), default settings",0.9328533573321334,0.5407647097232176,0.3732048588666236
-P(Y) shift,20% attacks,Optimized model (GA features + PSO),0.935303234838258,0.5739400183538935,0.3960097500538677
-P(Y) shift,20% attacks,XAI-based retrained model,0.9332033398330084,0.5499253144580462,0.3266631652661064
-P(Y) shift,20% attacks,XAI-based optimized model,0.9345532723363832,0.5497568379637304,0.313077731092437
-P(Y) shift,40% attacks,Original model (all 41 features),0.89735,0.5543964521205517,0.3199521959801211
-P(Y) shift,40% attacks,"GA features (13), default settings",0.8917,0.5523078566093916,0.3695840039284047
-P(Y) shift,40% attacks,Optimized model (GA features + PSO),0.89705,0.5820311294810394,0.3865469190021833
-P(Y) shift,40% attacks,XAI-based retrained model,0.89385,0.5669875524715164,0.336869251100519
-P(Y) shift,40% attacks,XAI-based optimized model,0.8949,0.5582747106956449,0.3177821137731957
-P(Y|X) concept drift,15% labels flipped,Original model (all 41 features),0.8161,0.2829752168036225,0.0163640217003976
-P(Y|X) concept drift,15% labels flipped,"GA features (13), default settings",0.81586,0.281695037132438,0.0198057019114884
-P(Y|X) concept drift,15% labels flipped,Optimized model (GA features + PSO),0.81668,0.2855703178320421,0.0165644126883664
-P(Y|X) concept drift,15% labels flipped,XAI-based retrained model,0.8162,0.2838160479314097,0.0168056352562207
-P(Y|X) concept drift,15% labels flipped,XAI-based optimized model,0.81648,0.2840303552009227,0.0148781025734042
-P(Y|X) concept drift,30% labels flipped,Original model (all 41 features),0.67336,0.2110144219646049,0.0095717917205044
-P(Y|X) concept drift,30% labels flipped,"GA features (13), default settings",0.67264,0.20884443223875,0.0116603824905014
-P(Y|X) concept drift,30% labels flipped,Optimized model (GA features + PSO),0.67378,0.2122501727233116,0.0095704679837332
-P(Y|X) concept drift,30% labels flipped,XAI-based retrained model,0.67332,0.2103652666566496,0.0089212641882695
-P(Y|X) concept drift,30% labels flipped,XAI-based optimized model,0.67372,0.2110777973882936,0.0082678309780996
-P(Y|X) concept drift,45% labels flipped,Original model (all 41 features),0.52992,0.1603347837874417,0.0052180180686147
-P(Y|X) concept drift,45% labels flipped,"GA features (13), default settings",0.52946,0.1596426931874568,0.006347773616539
-P(Y|X) concept drift,45% labels flipped,Optimized model (GA features + PSO),0.53006,0.1609037881263161,0.0052273115897418
-P(Y|X) concept drift,45% labels flipped,XAI-based retrained model,0.52978,0.1599548032483448,0.0046369570795972
-P(Y|X) concept drift,45% labels flipped,XAI-based optimized model,0.52984,0.1600124170353619,0.0044650342893753
-Emerging class,February incl. Reconnaissance,Original model (all 41 features),0.9483736775088166,0.4160913474870146,0.0
-Emerging class,February incl. Reconnaissance,"GA features (13), default settings",0.9475070166198892,0.4353276123937141,0.0
-Emerging class,February incl. Reconnaissance,Optimized model (GA features + PSO),0.9490270064866234,0.4545927322932409,0.0
-Emerging class,February incl. Reconnaissance,XAI-based retrained model,0.9487203418643876,0.4427753599904817,0.0
-Emerging class,February incl. Reconnaissance,XAI-based optimized model,0.94870034199772,0.4303784860244897,0.0
+P(X) shift,covariate shift (ct_dst_src_ltm),Original model (all 41 features),0.9527590551811036,0.6693887713648861,
+P(X) shift,covariate shift (ct_dst_src_ltm),"GA features (12), default settings",0.9509990199803996,0.6463541444661867,
+P(X) shift,covariate shift (ct_dst_src_ltm),Optimized model (GA features + PSO),0.9535990719814396,0.7022259951723224,
+P(X) shift,covariate shift (ct_dst_src_ltm),XAI-based retrained model,0.9533390667813356,0.6813684012109207,
+P(X) shift,covariate shift (ct_dst_src_ltm),XAI-based optimized model,0.9532390647812956,0.6865876732680467,
+P(Y) shift,20% attacks,Original model (all 41 features),0.9425,0.71935150021465,
+P(Y) shift,20% attacks,"GA features (12), default settings",0.93895,0.7043844555604452,
+P(Y) shift,20% attacks,Optimized model (GA features + PSO),0.94035,0.749367406219012,
+P(Y) shift,20% attacks,XAI-based retrained model,0.9393,0.7334278648303203,
+P(Y) shift,20% attacks,XAI-based optimized model,0.9382,0.733412819587726,
+P(Y) shift,40% attacks,Original model (all 41 features),0.9122,0.732751113830437,
+P(Y) shift,40% attacks,"GA features (12), default settings",0.90955,0.723913944814253,
+P(Y) shift,40% attacks,Optimized model (GA features + PSO),0.91085,0.767638163376908,
+P(Y) shift,40% attacks,XAI-based retrained model,0.90795,0.75115135359662,
+P(Y) shift,40% attacks,XAI-based optimized model,0.90665,0.7558385236977996,
+P(Y|X) concept drift,15% labels flipped,Original model (all 41 features),0.8206964139282785,0.4041014237229011,
+P(Y|X) concept drift,15% labels flipped,"GA features (12), default settings",0.8194963899277986,0.4001509534689297,
+P(Y|X) concept drift,15% labels flipped,Optimized model (GA features + PSO),0.8202364047280946,0.410041194463812,
+P(Y|X) concept drift,15% labels flipped,XAI-based retrained model,0.8200364007280145,0.4053613230314075,
+P(Y|X) concept drift,15% labels flipped,XAI-based optimized model,0.8200564011280226,0.4060489688300167,
+P(Y|X) concept drift,30% labels flipped,Original model (all 41 features),0.6775535510710214,0.2947974079582685,
+P(Y|X) concept drift,30% labels flipped,"GA features (12), default settings",0.6766135322706455,0.2927498756853212,
+P(Y|X) concept drift,30% labels flipped,Optimized model (GA features + PSO),0.6776735534710694,0.2983152622855255,
+P(Y|X) concept drift,30% labels flipped,XAI-based retrained model,0.6771335426708535,0.2950901146254145,
+P(Y|X) concept drift,30% labels flipped,XAI-based optimized model,0.6771535430708614,0.2960219290742644,
+P(Y|X) concept drift,45% labels flipped,Original model (all 41 features),0.5335706714134283,0.2252738822127798,
+P(Y|X) concept drift,45% labels flipped,"GA features (12), default settings",0.5332306646132923,0.2249846150613855,
+P(Y|X) concept drift,45% labels flipped,Optimized model (GA features + PSO),0.5333706674133483,0.2264271204103404,
+P(Y|X) concept drift,45% labels flipped,XAI-based retrained model,0.5334706694133883,0.2258064830818343,
+P(Y|X) concept drift,45% labels flipped,XAI-based optimized model,0.5334306686133723,0.2257848632236377,
+Emerging class,February incl. Reconnaissance,Original model (all 41 features),0.9553463689757932,0.5403538434037541,0.0
+Emerging class,February incl. Reconnaissance,"GA features (12), default settings",0.9542863619090792,0.532669976533981,0.0
+Emerging class,February incl. Reconnaissance,Optimized model (GA features + PSO),0.9552863685757904,0.5582539550831386,0.0
+Emerging class,February incl. Reconnaissance,XAI-based retrained model,0.954999699998,0.5496216350276408,0.0
+Emerging class,February incl. Reconnaissance,XAI-based optimized model,0.9553863692424616,0.5534517700112105,0.0

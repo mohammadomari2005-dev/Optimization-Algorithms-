@@ -14,13 +14,15 @@ RESULTS = Path(config.DATA_DIR).parent / "results"
 hist = pd.read_csv(RESULTS / "ga_history.csv")
 freq = pd.read_csv(RESULTS / "ga_feature_frequency.csv")
 
-fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+fig, axes = plt.subplots(1, 2, figsize=(14, 9))
 
 # Plot 1: best fitness per generation, one line per seed
 for seed, g in hist.groupby("seed"):
     axes[0].plot(g["generation"], g["best_fitness"], marker="o", markersize=3,
                  label=f"seed {seed}")
-axes[0].axhline(0.4480, color="gray", linestyle="--", label="all 41 features")
+summary = pd.read_csv(RESULTS / "ga_experiments_summary.csv").set_index("experiment")
+no_ga = summary.loc["no GA (all features)", "fitness_mean"]
+axes[0].axhline(no_ga, color="gray", linestyle="--", label="all 41 features")
 axes[0].set_xlabel("generation")
 axes[0].set_ylabel("best fitness")
 axes[0].set_title("GA progress")
