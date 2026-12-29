@@ -4,11 +4,29 @@ Data files are on the shared Drive, not on GitHub.
 
 Data (Google Drive): https://drive.google.com/drive/folders/13gIJvRKZyqcVFrnQYoD9D4B5EES4cTUS?usp=sharing
 
+## Current version: 5 classes
+
+- Classes used for training: **Normal, DoS, Exploits, Fuzzers, Generic**. Attack types under 1% of the training data (Analysis, Backdoors, Shellcode, Worms) are removed and saved in `data/rare_classes.parquet`. Reconnaissance is still the emerging class.
+- 32,125 hidden duplicate rows (identical after dropping IPs, ports and time) are removed.
+- Best model: XGBoost with 12 GA features and PSO settings, macro-F1 **0.732** on the January test set (all 41 features, default settings: 0.715).
+- Do not compare these scores with the earlier nine-class results. They were measured on a different task.
+- All tables: `results/tables/report_tables.md`. Explanations: `Project.ipynb`.
+
+### Run everything
+
+```bash
+python src/data_loading.py
+python run_all.py              # about 4.5 hours, stops at the first error
+python run_all.py ga_run       # continue from a step
+```
+
+---
+
 ## Data and Scenarios: Guide for the Team (Tasks 1 to 5)
 
 This file explains the part of the project covering **Tasks 1 to 5**: the data, the preprocessing, the old/new split, and the four shift scenarios. It tells you how to run everything on your laptop and which files each later task should use. Feature selection (Tasks 6 and 7) is done separately and is not part of this guide.
 
-Dataset: UNSW-NB15. Target column: `attack_cat` (10 classes: Normal plus 9 attacks).
+Dataset: UNSW-NB15. Target column: `attack_cat` (10 classes in the raw data: Normal plus 9 attacks; 5 are used for training).
 
 ---
 
@@ -19,7 +37,7 @@ Dataset: UNSW-NB15. Target column: `attack_cat` (10 classes: Normal plus 9 attac
 ```bash
 git clone <repo-url>
 cd Optimization-Algorithms-
-git switch Tala        # or main, once the pull request is merged
+git switch main
 ```
 
 ### 1.2 Create the environment and install packages
@@ -60,13 +78,14 @@ Always run the scripts from the **project root** (the folder that contains `conf
 |---|---|---|---|
 | 1 | `python src/data_loading.py` | 1 to 3 min | `data/clean_full.parquet` |
 | 2 | `python src/split_data.py` | seconds | prints the split table only |
-| 3 | `python src/sample_data.py` | under 1 min | `data/splits/*.parquet` |
+| 3 | `python src/sample_data.py` | under 1 min | `data/splits/*.parquet`, `data/rare_classes.parquet` |
 | 4 | `python src/preprocess.py` | seconds | `models/preprocessor.joblib` |
 | 5 | `python src/scenario_covariate.py` | under 1 min | `data/scenarios/covariate_shift.parquet` |
 | 6 | `python src/scenario_label_shift.py` | seconds | `label_shift_20`, `label_shift_40` |
 | 7 | `python src/scenario_concept_drift.py` | seconds | six `concept_drift_*` files |
-| 8 | `python src/scenario_emerging.py` | seconds | `emerging_class`, `emerging_class_january_control` |
-| 9 | `python src/scenario_summary.py` | 1 to 2 min | `results/scenario_comparison.csv`, `results/scenario_class_proportions.csv` |
+| 8 | `python src/scenario_concept_drift_swap.py` | seconds | three `concept_drift_swap_*` files (needs step 7) |
+| 9 | `python src/scenario_emerging.py` | seconds | `emerging_class`, `emerging_class_january_control` |
+| 10 | `python src/scenario_summary.py` | 1 to 2 min | `results/scenario_comparison.csv`, `results/scenario_class_proportions.csv` |
 
 `sample_data.py` imports the split function from `split_data.py`, so keep both files. Running `split_data.py` alone only prints counts and saves nothing.
 
@@ -77,7 +96,8 @@ Always run the scripts from the **project root** (the folder that contains `conf
 | Folder | What is in it |
 |---|---|
 | `data/raw/` | The original CSVs (not in Git) |
-| `data/clean_full.parquet` | All cleaned rows (2,059,415 rows, 46 columns) |
+| `data/clean_full.parquet` | All cleaned rows (2,027,290 rows, 46 columns) |
+| `data/rare_classes.parquet` | The four rare attack types, not used for training. `period` is `old` (January) or `new` (February) |
 | `data/splits/` | The training, validation and test files, **all 41 features** |
 | `data/scenarios/` | The four shift scenarios, **all 41 features** |
 | `models/` | The saved preprocessor (`.joblib`) |
@@ -88,11 +108,11 @@ Always run the scripts from the **project root** (the folder that contains `conf
 
 | File | Rows | What it is |
 |---|---|---|
-| `train.parquet` | 38,777 | January training set (Normal capped at 30,000) |
-| `val.parquet` | 8,381 | January validation set (Normal capped at 6,500). **Use for tuning** |
-| `test_old_full.parquet` | 153,219 | January test set, natural class proportions. **Use for final results** |
-| `new.parquet` | 150,001 | February data (the "future"), natural proportions, includes Reconnaissance |
-| `held_out.parquet` | 1,740 | January Reconnaissance, never used in training |
+| `train.parquet` | 37,469 | January training set (Normal capped at 30,000) |
+| `val.parquet` | 7,976 | January validation set (Normal capped at 6,500). **Use for tuning** |
+| `test_old_full.parquet` | 151,937 | January test set, natural class proportions. **Use for final results** |
+| `new.parquet` | 149,999 | February data (the "future"), natural proportions, includes Reconnaissance |
+| `held_out.parquet` | 1,395 | January Reconnaissance, never used in training |
 
 ### Files in `data/scenarios/`
 
@@ -102,8 +122,9 @@ Always run the scripts from the **project root** (the folder that contains `conf
 | `label_shift_20.parquet`, `label_shift_40.parquet` | about 20,000 | Class proportions (P(Y)); 20% and 40% attacks |
 | `concept_drift_randomclass_15/30/45.parquet` | 50,000 | Labels flipped to a random other class (P(Y\|X)) |
 | `concept_drift_normalattack_15/30/45.parquet` | 50,000 | Labels flipped between Normal and attack (P(Y\|X)) |
-| `emerging_class.parquet` | 150,001 | February including Reconnaissance (unseen class) |
-| `emerging_class_january_control.parquet` | 1,740 | January Reconnaissance, a control set |
+| `concept_drift_swap_15/30/45.parquet` | 50,000 | Attack and Normal records exchange labels (P(Y\|X)); class counts unchanged |
+| `emerging_class.parquet` | 149,999 | February including Reconnaissance (unseen class) |
+| `emerging_class_january_control.parquet` | 1,395 | January Reconnaissance, a control set |
 
 In the concept drift files, `attack_cat` is the **flipped** label (the one to evaluate against) and `attack_cat_orig` is the true label before flipping.
 
@@ -115,7 +136,7 @@ In the concept drift files, `attack_cat` is the **flipped** label (the one to ev
 2. **Fit anything that learns (scaler, encoder, feature selection, model, hyperparameter search) on `train` only.** Tune on `val`.
 3. **Never use `test_old_full` or any scenario file for training, feature selection or tuning.** They are only for evaluation.
 4. **Final tables in the report use `test_old_full` and the scenario files.** The capped `val` is for working only. (The capped `test_old` was deleted on purpose, so there is one historical score per model.)
-5. **Report macro-F1 and per-class recall, not just accuracy.** About 98% of the historical test set is Normal, so accuracy is always high.
+5. **Report macro-F1 and per-class recall, not just accuracy.** About 99% of the historical test set is Normal, so accuracy is always high.
 6. **Use the same `scenario` names in `results/results.csv`**: the file name without `.parquet` (for example `covariate_shift`, `label_shift_40`, `test_old_full`).
 
 ---
@@ -180,9 +201,8 @@ If the feature-selection work later produces a reduced set of columns, it will n
 
 ### SHAP tips
 
-- SHAP on all 38,777 training rows with a Random Forest is slow. Use a documented stratified subset (the project text allows this), and say its size in the report.
+- SHAP on all 37,469 training rows with a Random Forest is slow. Use a documented stratified subset (the project text allows this), and say its size in the report.
 - Tree models: `shap.TreeExplainer` is much faster than the generic explainers.
-- Classes with very few rows (Worms: 17 in train) will have noisy explanations.
 
 ---
 
@@ -191,12 +211,13 @@ If the feature-selection work later produces a reduced set of columns, it will n
 | Fact | Detail |
 |---|---|
 | Periods | January 22 = old; February 18 = new; the biggest gap between records is about 26 days |
-| Duplicates removed | 480,632 exact duplicate rows |
-| Training attack share | about 22.6% (Normal capped at 30,000); real January is about 1.4% |
-| Historical test attack share | about 1.2% (`test_old_full`, natural) |
+| Duplicates removed | 480,632 exact duplicate rows, then 32,125 rows that became identical after dropping IPs, ports and time |
+| Training attack share | about 19.9% (Normal capped at 30,000) |
+| Historical test attack share | about 1.0% (`test_old_full`, natural) |
 | Feature counts | 41 features → 53 columns after preprocessing |
 | Emerging class | Reconnaissance (absent from train, val, test_old and all scenarios except `emerging_class`) |
-| Tiny classes | Worms: 17 train, 4 val, 3 test rows. Analysis, Backdoors, Shellcode are also small. Per-class metrics for them are noise |
+| Removed classes | Analysis, Backdoors, Shellcode and Worms (17 to 209 training rows each) |
+| Weakest class | DoS: F1 0.29 on `test_old_full` with the best model |
 
 Because training uses an attack-heavy mix and the test set is natural, expect **lower attack precision on `test_old_full`** than you saw during tuning. This is expected and honest, not a bug.
 
@@ -216,22 +237,23 @@ Because training uses an attack-heavy mix and the test set is natural, expect **
 
 ---
 
-## 9. Open decisions for the team
+## 9. Feature selection (Tasks 6 and 7)
 
-- **Feature selection (Tasks 6 and 7):** done separately. When it is ready, check that it uses `preprocess.py` and the capped `train` and `val` only.
+Done in `ga_experiments.py` (seven GA settings, three seeds each) and `ga_run.py` (final run with the best setting). Both use the capped `train` and `val` only. The 12 selected features are in `results/ga_best_features.csv`.
 
 ## 10. Scripts in this part
 
 | Script | Purpose |
 |---|---|
-| `data_loading.py` | Load, name columns, clean labels, fill blank FTP/HTTP fields with 0, remove duplicates, drop IPs and ports |
+| `data_loading.py` | Load, name columns, clean labels, fill blank FTP/HTTP fields with 0, remove duplicates, drop IPs and ports, remove duplicates again |
 | `split_data.py` | 70/15/15 split of January (stratified), hold out Reconnaissance |
-| `sample_data.py` | Cap Normal in train and val, sample February, write `test_old_full` |
+| `sample_data.py` | Set the rare classes aside, cap Normal in train and val, sample February, drop val and test rows that also appear in train |
 | `preprocess.py` | Scaler plus one-hot encoder fitted on train (41 features) |
 | `feature_shift.py` | KS test between January and February Normal traffic |
 | `scenario_covariate.py` | Weighted sampling on `ct_dst_src_ltm` (z-score weights, within each class) |
 | `scenario_label_shift.py` | Resample to 20% and 40% attacks, keeping the attack mix |
 | `scenario_concept_drift.py` | Flip 15/30/45% of labels in two modes |
+| `scenario_concept_drift_swap.py` | Exchange labels between attacks and Normal, class counts unchanged |
 | `scenario_emerging.py` | Save February with Reconnaissance, and the January control |
 | `scenario_summary.py` | Comparison tables of every scenario against January |
 | `check_infrequent.py` | Share of rare categories in January vs February |
