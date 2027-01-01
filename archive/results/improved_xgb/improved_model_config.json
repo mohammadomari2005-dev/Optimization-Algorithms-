@@ -1,0 +1,35 @@
+{
+  "params": {
+    "n_estimators": 339,
+    "max_depth": 7,
+    "learning_rate": 0.031,
+    "subsample": 0.728,
+    "colsample_bytree": 0.878,
+    "min_child_weight": 4.17,
+    "gamma": 3.3517,
+    "reg_alpha": 2.0252,
+    "reg_lambda": 3.6651
+  },
+  "alpha": 0.492,
+  "features": [
+    "proto",
+    "state",
+    "sbytes",
+    "sttl",
+    "service",
+    "dpkts",
+    "swin",
+    "smeansz",
+    "dmeansz",
+    "res_bdy_len",
+    "djit",
+    "is_sm_ips_ports",
+    "ct_state_ttl",
+    "ct_flw_http_mthd",
+    "ct_ftp_cmd",
+    "ct_srv_src"
+  ],
+  "pso_seed": 43,
+  "model_seed": 42,
+  "val_macro_f1": 0.8101317114755956
+}

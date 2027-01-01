@@ -1,0 +1,28 @@
+{
+  "params": {
+    "n_estimators": 57,
+    "max_depth": 24,
+    "min_samples_leaf": 3,
+    "max_features": 0.703
+  },
+  "val_macro_f1": 0.8160829743754157,
+  "unique_trainings": 159,
+  "search_space": {
+    "n_estimators": [
+      50,
+      500
+    ],
+    "max_depth": [
+      5,
+      40
+    ],
+    "min_samples_leaf": [
+      1,
+      10
+    ],
+    "max_features": [
+      0.2,
+      1.0
+    ]
+  }
+}

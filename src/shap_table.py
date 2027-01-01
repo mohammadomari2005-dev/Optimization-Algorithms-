@@ -59,15 +59,21 @@ def shap_values(df):
 
 
 def check_against_shap_library(df, n=300):
-    """XGBoost's SHAP must match the shap library and add up to the model output."""
-    import shap
+    """XGBoost's SHAP must add up to the model output and match the shap library."""
     values, X = shap_values(df.iloc[:n])
-    lib = np.asarray(shap.TreeExplainer(model).shap_values(X[:n]))   # (n, cols, classes)
-    lib = np.transpose(lib, (0, 2, 1)) @ GROUP
     margin = model.get_booster().predict(xgb.DMatrix(X), output_margin=True)
     bias = model.get_booster().predict(xgb.DMatrix(X), pred_contribs=True)[:, :, -1]
-    print(f"check vs shap library: max difference {np.abs(values - lib).max():.2e}")
     print(f"check additivity: max difference {np.abs(values.sum(2) + bias - margin).max():.2e}")
+
+    # second opinion; older shap releases cannot read models from newer XGBoost
+    try:
+        import shap
+        lib = np.asarray(shap.TreeExplainer(model).shap_values(X[:n]))   # (n, cols, classes)
+    except ValueError as err:
+        print("check vs shap library: skipped, it cannot read this model:", err)
+        return
+    lib = np.transpose(lib, (0, 2, 1)) @ GROUP
+    print(f"check vs shap library: max difference {np.abs(values - lib).max():.2e}")
 
 
 if __name__ == "__main__":

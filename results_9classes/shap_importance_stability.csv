@@ -1,0 +1,18 @@
+set,spearman_vs_old_test,top5_overlap,top5
+train,0.9930069930069931,5,sttl synack sbytes dbytes dmeansz
+val,0.9930069930069931,5,sttl synack sbytes dbytes dmeansz
+test_old_full,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_normalattack_15,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_normalattack_30,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_normalattack_45,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_randomclass_15,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_randomclass_30,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_randomclass_45,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_swap_15,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_swap_30,1.0,5,sttl synack dbytes sbytes dmeansz
+concept_drift_swap_45,1.0,5,sttl synack dbytes sbytes dmeansz
+covariate_shift,0.9790209790209792,5,sttl synack sbytes dmeansz dbytes
+emerging_class,0.9930069930069931,5,sttl synack sbytes dbytes dmeansz
+emerging_class_january_control,0.7832167832167832,3,sttl ct_srv_src smeansz synack sbytes
+label_shift_20,0.9930069930069931,5,sttl synack sbytes dbytes dmeansz
+label_shift_40,0.9510489510489512,4,sttl sbytes synack dbytes ct_srv_src

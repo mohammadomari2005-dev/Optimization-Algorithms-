@@ -20,7 +20,7 @@ SCEN = DATA / "scenarios"
 OUT = Path(config.RESULTS_DIR) / "plots"
 NOT_FEATURES = ["label", "stime", "ltime", "attack_cat", "attack_cat_orig", "period"]
 RATES = [round(r * 100) for r in config.FLIP_RATES]
-MODES = ["normalattack", "randomclass"]
+MODES = ["swap"]
 
 
 def read(folder, name):
@@ -158,16 +158,16 @@ def plot_concept_drift(pre):
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     share.plot(ax=axes[0], marker="o")
-    axes[0].set_title("Attack share (side effect of flipping)")
+    axes[0].set_title("Attack share (unchanged by swapping)")
     agreement.plot(ax=axes[1], marker="o")
     axes[1].set_title("Label agreement with most similar January record")
     for ax in axes:
-        ax.set_xlabel("flip rate (%)")
+        ax.set_xlabel("attack records swapped (%)")
         ax.set_ylim(0, 1)
     save(fig, "07_concept_drift")
 
-    fig, axes = plt.subplots(1, 2, figsize=(15, 6))
-    for ax, m in zip(axes, MODES):
+    fig, axes = plt.subplots(1, len(MODES), figsize=(8, 6), squeeze=False)
+    for ax, m in zip(axes[0], MODES):
         d = read(SCEN, f"concept_drift_{m}_{RATES[-1]}")
         table = pd.crosstab(d["attack_cat_orig"], d["attack_cat"], normalize="index")
         heatmap(ax, table, ".2f", f"{m} {RATES[-1]}%: original (row) to new (column)")

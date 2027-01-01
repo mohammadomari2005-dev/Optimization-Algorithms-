@@ -1,0 +1,49 @@
+scenario,model,accuracy,macro_f1,rare_or_emerging_recall,which_recall,rows
+val,XGBoost baseline,0.9736710130391174,0.7616415810904767,,mean rare-class recall,7976
+val,XGBoost GA features,0.9736710130391174,0.7828924138396349,,mean rare-class recall,7976
+val,XGBoost optimized,0.9753009027081244,0.8126259215427847,,mean rare-class recall,7976
+test_old_full,XGBoost baseline,0.9954981340950525,0.7221294493040675,,mean rare-class recall,151937
+test_old_full,XGBoost GA features,0.995169050330071,0.713349521854405,,mean rare-class recall,151937
+test_old_full,XGBoost optimized,0.9953467555631611,0.7321685938634585,,mean rare-class recall,151937
+concept_drift_normalattack_15,XGBoost baseline,0.8199363987279745,0.4087064582485807,,mean rare-class recall,49999
+concept_drift_normalattack_15,XGBoost GA features,0.8188363767275345,0.4080598945600372,,mean rare-class recall,49999
+concept_drift_normalattack_15,XGBoost optimized,0.8193963879277586,0.4097061760825664,,mean rare-class recall,49999
+concept_drift_normalattack_30,XGBoost baseline,0.6764935298705974,0.29468220855202504,,mean rare-class recall,49999
+concept_drift_normalattack_30,XGBoost GA features,0.6755935118702374,0.29473886511483605,,mean rare-class recall,49999
+concept_drift_normalattack_30,XGBoost optimized,0.6760735214704294,0.29491483761207604,,mean rare-class recall,49999
+concept_drift_normalattack_45,XGBoost baseline,0.5338906778135563,0.22522776032376107,,mean rare-class recall,49999
+concept_drift_normalattack_45,XGBoost GA features,0.5336506730134603,0.22613392174595778,,mean rare-class recall,49999
+concept_drift_normalattack_45,XGBoost optimized,0.5336306726134523,0.22535228939827867,,mean rare-class recall,49999
+concept_drift_randomclass_15,XGBoost baseline,0.8203764075281506,0.4070934043962223,,mean rare-class recall,49999
+concept_drift_randomclass_15,XGBoost GA features,0.8193563871277425,0.40661984663174844,,mean rare-class recall,49999
+concept_drift_randomclass_15,XGBoost optimized,0.8199163983279666,0.40814748234269793,,mean rare-class recall,49999
+concept_drift_randomclass_30,XGBoost baseline,0.6774735494709894,0.2959980852544332,,mean rare-class recall,49999
+concept_drift_randomclass_30,XGBoost GA features,0.6765535310706214,0.29573741726097147,,mean rare-class recall,49999
+concept_drift_randomclass_30,XGBoost optimized,0.6769335386707734,0.29561125709796243,,mean rare-class recall,49999
+concept_drift_randomclass_45,XGBoost baseline,0.5348506970139403,0.2273486902268605,,mean rare-class recall,49999
+concept_drift_randomclass_45,XGBoost GA features,0.5346506930138603,0.22812545568900805,,mean rare-class recall,49999
+concept_drift_randomclass_45,XGBoost optimized,0.5346906938138762,0.22761048582761295,,mean rare-class recall,49999
+concept_drift_swap_15,XGBoost baseline,0.9506590131802636,0.6377882321101748,,mean rare-class recall,49999
+concept_drift_swap_15,XGBoost GA features,0.9488789775795516,0.6340772597498497,,mean rare-class recall,49999
+concept_drift_swap_15,XGBoost optimized,0.9493589871797435,0.6256926140515261,,mean rare-class recall,49999
+concept_drift_swap_30,XGBoost baseline,0.9339186783735675,0.5693193983290087,,mean rare-class recall,49999
+concept_drift_swap_30,XGBoost GA features,0.9325986519730395,0.5745486969857254,,mean rare-class recall,49999
+concept_drift_swap_30,XGBoost optimized,0.9328986579731595,0.5627370471948712,,mean rare-class recall,49999
+concept_drift_swap_45,XGBoost baseline,0.9196783935678714,0.4997075787303766,,mean rare-class recall,49999
+concept_drift_swap_45,XGBoost GA features,0.9184383687673754,0.5045759784174633,,mean rare-class recall,49999
+concept_drift_swap_45,XGBoost optimized,0.9188783775675513,0.508896086251003,,mean rare-class recall,49999
+covariate_shift,XGBoost baseline,0.9527990559811196,0.7022246813829723,,mean rare-class recall,49999
+covariate_shift,XGBoost GA features,0.9521190423808477,0.699786792420862,,mean rare-class recall,49999
+covariate_shift,XGBoost optimized,0.9528190563811276,0.6812321768848817,,mean rare-class recall,49999
+emerging_class,XGBoost baseline,0.955866372442483,0.5557301194933021,0.0,Reconnaissance recall,149999
+emerging_class,XGBoost GA features,0.954639697597984,0.5565902493962533,0.0,Reconnaissance recall,149999
+emerging_class,XGBoost optimized,0.955506370042467,0.5550671412992796,0.0,Reconnaissance recall,149999
+emerging_class_january_control,XGBoost baseline,0.0,0.0,0.0,Reconnaissance recall,1395
+emerging_class_january_control,XGBoost GA features,0.0,0.0,0.0,Reconnaissance recall,1395
+emerging_class_january_control,XGBoost optimized,0.0,0.0,0.0,Reconnaissance recall,1395
+label_shift_20,XGBoost baseline,0.94285,0.7421107383701997,,mean rare-class recall,20000
+label_shift_20,XGBoost GA features,0.94115,0.7451564781037916,,mean rare-class recall,20000
+label_shift_20,XGBoost optimized,0.94205,0.7417636687983619,,mean rare-class recall,20000
+label_shift_40,XGBoost baseline,0.91175,0.7561775578120461,,mean rare-class recall,20000
+label_shift_40,XGBoost GA features,0.91,0.7614354580326674,,mean rare-class recall,20000
+label_shift_40,XGBoost optimized,0.91165,0.7585438774771635,,mean rare-class recall,20000

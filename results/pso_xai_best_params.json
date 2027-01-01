@@ -1,13 +1,13 @@
 {
   "params": {
-    "n_estimators": 361,
-    "max_depth": 9,
-    "learning_rate": 0.0858,
-    "subsample": 0.679,
-    "colsample_bytree": 0.547,
-    "min_child_weight": 3.25
+    "n_estimators": 97,
+    "max_depth": 6,
+    "learning_rate": 0.0374,
+    "subsample": 0.862,
+    "colsample_bytree": 0.664,
+    "min_child_weight": 6.59
   },
-  "val_macro_f1": 0.8042868848316373,
+  "val_macro_f1": 0.8139164902887517,
   "pso": {
     "particles": 10,
     "iterations": 15,
@@ -42,5 +42,5 @@
       10
     ]
   },
-  "seconds": 3008.342832800001
+  "seconds": 281.0720138999168
 }

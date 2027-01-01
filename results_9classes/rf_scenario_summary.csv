@@ -1,0 +1,33 @@
+scenario,model,accuracy,macro_f1,rare_or_emerging_recall,which_recall,rows
+val,Random Forest default,0.9770561685055166,0.8187580792551218,,mean rare-class recall,7976
+val,Random Forest optimized,0.9761785356068204,0.8160829743754157,,mean rare-class recall,7976
+test_old_full,Random Forest default,0.995596859224547,0.7323694746467316,,mean rare-class recall,151937
+test_old_full,Random Forest optimized,0.9952875204854643,0.726415468933439,,mean rare-class recall,151937
+concept_drift_normalattack_15,Random Forest default,0.8197563951279025,0.4093869680491003,,mean rare-class recall,49999
+concept_drift_normalattack_15,Random Forest optimized,0.8195563911278225,0.4129947231472544,,mean rare-class recall,49999
+concept_drift_normalattack_30,Random Forest default,0.6760735214704294,0.29452862229019894,,mean rare-class recall,49999
+concept_drift_normalattack_30,Random Forest optimized,0.6759735194703894,0.2964002282244388,,mean rare-class recall,49999
+concept_drift_normalattack_45,Random Forest default,0.5339106782135643,0.22585482640856727,,mean rare-class recall,49999
+concept_drift_normalattack_45,Random Forest optimized,0.5338306766135322,0.22699606170192116,,mean rare-class recall,49999
+concept_drift_randomclass_15,Random Forest default,0.8201564031280626,0.40746863308677633,,mean rare-class recall,49999
+concept_drift_randomclass_15,Random Forest optimized,0.8199963999279986,0.41105708177332956,,mean rare-class recall,49999
+concept_drift_randomclass_30,Random Forest default,0.6770535410708214,0.295693610954827,,mean rare-class recall,49999
+concept_drift_randomclass_30,Random Forest optimized,0.6769735394707894,0.29746176286546555,,mean rare-class recall,49999
+concept_drift_randomclass_45,Random Forest default,0.5344506890137802,0.2268755612343595,,mean rare-class recall,49999
+concept_drift_randomclass_45,Random Forest optimized,0.5344506890137802,0.22804705595009112,,mean rare-class recall,49999
+concept_drift_swap_15,Random Forest default,0.9498989979799596,0.6313415854133934,,mean rare-class recall,49999
+concept_drift_swap_15,Random Forest optimized,0.9493989879797596,0.6451257832794796,,mean rare-class recall,49999
+concept_drift_swap_30,Random Forest default,0.9334386687733754,0.5681043780207027,,mean rare-class recall,49999
+concept_drift_swap_30,Random Forest optimized,0.9328786575731515,0.5802155838719709,,mean rare-class recall,49999
+concept_drift_swap_45,Random Forest default,0.9193183863677273,0.5108619751892476,,mean rare-class recall,49999
+concept_drift_swap_45,Random Forest optimized,0.9185583711674233,0.5088843901808506,,mean rare-class recall,49999
+covariate_shift,Random Forest default,0.9517190343806876,0.6847884836038505,,mean rare-class recall,49999
+covariate_shift,Random Forest optimized,0.9515590311806236,0.7056436662456266,,mean rare-class recall,49999
+emerging_class,Random Forest default,0.955606370709138,0.556761534360651,0.0,Reconnaissance recall,149999
+emerging_class,Random Forest optimized,0.955146367642451,0.5630945010462726,0.0,Reconnaissance recall,149999
+emerging_class_january_control,Random Forest default,0.0,0.0,0.0,Reconnaissance recall,1395
+emerging_class_january_control,Random Forest optimized,0.0,0.0,0.0,Reconnaissance recall,1395
+label_shift_20,Random Forest default,0.94295,0.7492913792197942,,mean rare-class recall,20000
+label_shift_20,Random Forest optimized,0.9431,0.7597526585701736,,mean rare-class recall,20000
+label_shift_40,Random Forest default,0.9131,0.7643778831744706,,mean rare-class recall,20000
+label_shift_40,Random Forest optimized,0.91305,0.773601089229783,,mean rare-class recall,20000

@@ -1,0 +1,4 @@
+method,seed,best_fitness,val_macro_f1,val_accuracy,n_features,evaluations,evals_to_near_best,seconds,features
+GA,42,0.5099824495702372,0.5343726934726762,0.9447559957045698,20,40,29,10.75639450000017,proto state dbytes dttl sloss dloss service dwin dtcpb smeansz dmeansz trans_depth res_bdy_len sjit dintpkt is_sm_ips_ports ct_ftp_cmd ct_src_ltm ct_src_dport_ltm ct_dst_sport_ltm
+PSO,42,0.5193806752893568,0.5462099435820398,0.9480968858131488,22,40,34,10.303333700008807,sbytes dbytes dttl dloss service sload dload spkts dwin smeansz trans_depth res_bdy_len djit ct_state_ttl ct_flw_http_mthd ct_ftp_cmd ct_srv_src ct_srv_dst ct_src_ltm ct_src_dport_ltm ct_dst_sport_ltm ct_dst_src_ltm
+SA,42,0.4667987904413879,0.4875304977584611,0.945352583223959,17,40,33,9.977148600009969,state sttl dloss sload spkts dpkts stcpb smeansz trans_depth sjit sintpkt dintpkt ackdat ct_ftp_cmd ct_srv_src ct_dst_ltm ct_src_ltm

@@ -49,10 +49,16 @@ def read_split(name):
     return pd.read_parquet(SPLITS / f"{name}.parquet")
 
 
+# XGBoost's hist method builds slightly different trees for different thread counts
+# when subsample or colsample_bytree is below 1, so the count is fixed: the same
+# settings gave validation macro-F1 from 0.585 to 0.625 on 1 to 12 threads.
+N_THREADS = 12
+
+
 def make_xgb(params):
     return XGBClassifier(objective="multi:softprob", eval_metric="mlogloss",
                          tree_method="hist", random_state=config.SEED,
-                         n_jobs=-1, **params)
+                         n_jobs=N_THREADS, **params)
 
 
 def train_bundle(train, features, params):
