@@ -278,12 +278,9 @@ scenario_order = [
     "covariate_shift",
     "label_shift_20",
     "label_shift_40",
-    "concept_drift_normalattack_15",
-    "concept_drift_normalattack_30",
-    "concept_drift_normalattack_45",
-    "concept_drift_randomclass_15",
-    "concept_drift_randomclass_30",
-    "concept_drift_randomclass_45",
+    "concept_drift_swap_15",
+    "concept_drift_swap_30",
+    "concept_drift_swap_45",
     "emerging_class",
     "emerging_class_january_control"
 ]
@@ -293,12 +290,9 @@ scenario_labels = [
     "Covariate Shift",
     "Label Shift 20%",
     "Label Shift 40%",
-    "Normal-Attack Drift 15%",
-    "Normal-Attack Drift 30%",
-    "Normal-Attack Drift 45%",
-    "Random-Class Drift 15%",
-    "Random-Class Drift 30%",
-    "Random-Class Drift 45%",
+    "Label Swap Drift 15%",
+    "Label Swap Drift 30%",
+    "Label Swap Drift 45%",
     "Emerging Class",
     "Emerging Class Control"
 ]
@@ -325,7 +319,7 @@ ax.set_xticks(
     ["Baseline", "GA", "Team PSO", "Improved"]
 )
 
-ax.set_yticks(range(12), scenario_labels)
+ax.set_yticks(range(len(scenario_labels)), scenario_labels)
 
 for i in range(matrix.shape[0]):
     for j in range(matrix.shape[1]):
@@ -351,49 +345,32 @@ save(fig, "05_scenario_heatmap")
 # 6. Concept Drift Robustness
 # ==========================================
 
-fig, axes = plt.subplots(
-    1, 2,
-    figsize=(12, 5),
-    sharey=True
-)
+fig, ax = plt.subplots(figsize=(8, 5))
 
-for ax, drift, title in [
-    (axes[0], "randomclass", "Random-Class Drift"),
-    (axes[1], "normalattack", "Normal-Attack Drift")
-]:
+severity = [15, 30, 45]
 
-    severity = [15, 30, 45]
+for model, color in zip(MODELS, COLORS):
 
-    for model, color in zip(MODELS, COLORS):
+    scores = [
+        pivot.loc[f"concept_drift_swap_{level}", model] * 100
+        for level in severity
+    ]
 
-        scores = [
-            pivot.loc[
-                f"concept_drift_{drift}_{level}",
-                model
-            ] * 100
-            for level in severity
-        ]
+    ax.plot(
+        severity,
+        scores,
+        marker="o",
+        color=color,
+        linewidth=2.2,
+        label=model
+    )
 
-        ax.plot(
-            severity,
-            scores,
-            marker="o",
-            color=color,
-            linewidth=2.2,
-            label=model
-        )
-
-    ax.set_title(title)
-    ax.set_xlabel("Drift Severity (%)")
-    ax.set_xticks(severity)
-    ax.grid()
-
-axes[0].set_ylabel("Macro-F1 (%)")
-
-axes[1].legend(
-    fontsize=9,
-    frameon=False
-)
+ax.set_title("Label-Swap Concept Drift")
+ax.set_xlabel("Attack records swapped (%)")
+ax.set_ylabel("Macro-F1 (%)")
+ax.set_xticks(severity)
+ax.grid()
+ax.legend(fontsize=9, frameon=False)
 
 save(fig, "06_concept_drift_robustness")
 
@@ -406,10 +383,11 @@ historical = details[
     details["scenario"].eq("test_old_full")
 ].set_index("model")
 
+# only the classes that have results (the removed rare classes are skipped)
 classes = [
-    "Analysis", "Backdoors", "DoS",
-    "Exploits", "Fuzzers", "Generic",
-    "Normal", "Shellcode", "Worms"
+    c.replace("recall_", "")
+    for c in historical.columns
+    if c.startswith("recall_") and historical[c].notna().any()
 ]
 
 fig, ax = plt.subplots(figsize=(12, 7))

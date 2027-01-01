@@ -1,13 +1,15 @@
-"""Task 5 / brief hint on concept drift: retrain on flipped labels and compare SHAP.
 
-The six concept-drift files are the same 50,000 February records with 15%, 30%
-or 45% of labels flipped (two modes). Every file is split the same way: 70% to
-train, 30% held out. The "before" model is trained on the true labels
-(attack_cat_orig); each "after" model on one flipped file. All use the GA
-features and the PSO-tuned XGBoost settings.
+"""Task 5 / brief hint on concept drift: retrain on swapped labels and compare SHAP.
+
+The concept-drift files are the same February records with changed labels:
+swapped (15/30/45% of the attack records exchange labels with Normal records)
+or flipped (15/30/45% of all labels, to a random class or Normal <-> attack). Every file is
+split the same way: 70% to train, 30% held out. The "before" model is trained on
+the true labels (attack_cat_orig); each "after" model on one swapped file. All
+use the GA features and the PSO-tuned XGBoost settings.
 
 On the held-out records we compare:
-  - scores against the flipped labels and against the true labels
+  - scores against the swapped labels and against the true labels
   - SHAP feature ranking (Spearman, top-5 overlap) against the "before" model
   - per-record explanations: correlation of each record's SHAP vector
 
@@ -24,7 +26,7 @@ from sklearn.metrics import accuracy_score, f1_score
 
 import xgb_common as xc   # first: it puts the project folder on the path
 
-MODES = ["randomclass", "normalattack"]
+MODES = ["swap", "randomclass", "normalattack"]
 RATES = [15, 30, 45]
 SHAP_SAMPLE = 5000
 params = joblib.load(xc.MODELS / "xgb_optimized.joblib")["params"]
@@ -96,9 +98,9 @@ if __name__ == "__main__":
     imps.to_csv(xc.RESULTS / "drift_shap_importance.csv", index_label="feature")
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
-    show = ["before (true labels)"] + [f"randomclass_{r}" for r in RATES]
+    show = ["before (true labels)"] + [f"swap_{r}" for r in RATES]
     imps[show].plot.bar(ax=axes[0], width=0.8)
-    axes[0].set_title("Feature influence after retraining (random-class flips)")
+    axes[0].set_title("Feature influence after retraining (label swaps)")
     axes[0].set_ylabel("mean |SHAP|, summed over classes")
     plt.setp(axes[0].get_xticklabels(), rotation=45, ha="right")
     for mode in MODES:
@@ -106,13 +108,13 @@ if __name__ == "__main__":
         axes[1].plot(part["flip_rate"], part["mean_record_shap_corr"], marker="o", label=mode)
         axes[2].plot(part["flip_rate"], part["f1_vs_true_labels"], marker="o", label=f"{mode}, true labels")
         axes[2].plot(part["flip_rate"], part["f1_vs_flipped_labels"], marker="x", ls="--",
-                     label=f"{mode}, flipped labels")
+                     label=f"{mode}, changed labels")
     axes[1].set_title("Same records: SHAP similarity to the before model")
-    axes[1].set_xlabel("labels flipped (%)")
+    axes[1].set_xlabel("rate (%): attacks swapped, or all labels flipped")
     axes[1].set_ylabel("mean correlation per record")
     axes[1].legend()
     axes[2].set_title("Held-out macro-F1")
-    axes[2].set_xlabel("labels flipped (%)")
+    axes[2].set_xlabel("rate (%): attacks swapped, or all labels flipped")
     axes[2].legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(xc.RESULTS / "drift_shap_change.png", dpi=150)

@@ -1,0 +1,13 @@
+Model,Unseen class,February records,Flagged as unknown (recall),Mostly predicted as
+XGBoost baseline,Analysis,1734,0.964,Fuzzers
+XGBoost baseline,Backdoors,1584,0.938,Fuzzers
+XGBoost baseline,Shellcode,1235,0.875,Exploits
+XGBoost baseline,Worms,147,0.415,Exploits
+XGBoost optimized,Analysis,1734,0.93,Fuzzers
+XGBoost optimized,Backdoors,1584,0.953,Fuzzers
+XGBoost optimized,Shellcode,1235,0.776,Fuzzers
+XGBoost optimized,Worms,147,0.497,Exploits
+XAI optimized,Analysis,1734,0.894,Fuzzers
+XAI optimized,Backdoors,1584,0.935,Fuzzers
+XAI optimized,Shellcode,1235,0.738,Fuzzers
+XAI optimized,Worms,147,0.544,Exploits
