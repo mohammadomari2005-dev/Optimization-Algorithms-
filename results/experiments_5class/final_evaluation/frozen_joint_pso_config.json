@@ -1,0 +1,32 @@
+{
+  "method": "Joint PSO",
+  "params": {
+    "n_estimators": 222,
+    "max_depth": 6,
+    "learning_rate": 0.0616,
+    "subsample": 0.725,
+    "colsample_bytree": 0.893,
+    "min_child_weight": 6.76
+  },
+  "alpha": 0.814,
+  "features": [
+    "sbytes",
+    "dbytes",
+    "sttl",
+    "sloss",
+    "dpkts",
+    "dtcpb",
+    "smeansz",
+    "dmeansz",
+    "synack",
+    "ct_ftp_cmd",
+    "ct_srv_src",
+    "ct_src_dport_ltm"
+  ],
+  "validation_macro_f1": 0.8246517130815126,
+  "training_time_s": 3.360110800000257,
+  "search_seed": 42,
+  "particles": 10,
+  "iterations": 15,
+  "selection_scope": "validation only"
+}
