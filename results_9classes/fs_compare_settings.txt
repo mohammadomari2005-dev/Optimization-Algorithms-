@@ -1,4 +1,0 @@
-budget=450 unique evaluations per run, seeds=[42, 43, 44, 45, 46], lambda=0.05
-GA: {'population': 20, 'elite': 2, 'tournament': 3, 'crossover': 0.8, 'mutation': 0.05}
-PSO (binary, sigmoid transfer): {'particles': 20, 'w': 0.7, 'c1': 1.5, 'c2': 1.5, 'v_max': 4.0}
-SA (geometric cooling): {'t_start': 0.02, 't_end': 0.0002, 'flips': 1}

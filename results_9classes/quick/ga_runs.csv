@@ -1,2 +1,0 @@
-seed,n_features,macro_f1_val,fitness,features
-42,19,0.5225,0.4993,proto state dttl service sload dload swin smeansz dmeansz trans_depth res_bdy_len sjit sintpkt synack ct_flw_http_mthd ct_srv_src ct_dst_ltm ct_src_ltm ct_src_dport_ltm
